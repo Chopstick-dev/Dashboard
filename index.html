@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบประกันคุณภาพภายในสถานศึกษา สมศ. & SAR | #BKJ School</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script>
+        if (window.tailwind) tailwind.config = {
+            theme: { extend: { fontFamily: { heading: ['Prompt', 'sans-serif'], sans: ['Sarabun', 'sans-serif'] } } }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f0f4f8; }
+        h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Prompt', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .view-section { animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        body.assessor-mode .assessor-hide { display: none !important; }
+        body:not(.role-admin) .admin-only { display: none !important; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: #ffffff !important; }
+            .main-wrapper { margin-left: 0 !important; }
+            .print-break-inside { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="assessor-mode role-viewer text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <div id="sidebar-overlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:hidden no-print"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed top-0 left-0 z-50 h-screen w-72 bg-gradient-to-b from-blue-800 via-blue-900 to-indigo-950 text-white transition-transform duration-300 -translate-x-full lg:translate-x-0 flex flex-col shadow-2xl no-print">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+            <div onclick="openSettingsModal()" class="flex items-center gap-3 cursor-pointer group min-w-0">
+                <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 flex items-center justify-center shadow-lg shrink-0 overflow-hidden ring-2 ring-white/25 group-hover:ring-amber-300 transition">
+                    <img id="sidebar-logo-img" src="" alt="โลโก้โรงเรียน" class="hidden w-full h-full object-contain bg-white p-1" onerror="this.classList.add('hidden'); document.getElementById('sidebar-logo-default').classList.remove('hidden');">
+                    <i id="sidebar-logo-default" class="fa-solid fa-graduation-cap text-blue-950 text-xl"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-heading font-bold text-sm tracking-wide text-white leading-snug truncate">ระบบประกันคุณภาพฯ</h1>
+                    <p class="text-[11px] text-blue-200 font-light truncate">เตรียมประเมิน สมศ. & SAR</p>
+                </div>
+            </div>
+            <button onclick="toggleMobileSidebar()" class="lg:hidden text-blue-200 hover:text-white p-2"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+
+        <div class="px-4 pt-4 pb-2">
+            <div onclick="openSettingsModal()" class="bg-white/10 hover:bg-white/15 transition cursor-pointer rounded-2xl p-3.5 border border-white/15">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] uppercase tracking-wider text-amber-300 font-heading font-semibold flex items-center gap-1"><i class="fa-solid fa-school"></i> ข้อมูลสถานศึกษา</span>
+                    <i class="fa-solid fa-pen-to-square text-xs text-blue-200 assessor-hide"></i>
+                </div>
+                <p id="sidebar-school-name" class="font-heading text-sm font-semibold text-white truncate">ชื่อโรงเรียน (กดเพื่อแก้ไข)</p>
+                <p id="sidebar-academic-year" class="text-xs text-blue-200 mt-0.5 truncate">ปีการศึกษา 2568</p>
+            </div>
+        </div>
+
+        <div class="px-4 py-2">
+            <p class="text-[11px] font-heading text-blue-200/80 mb-1.5 px-1">เลือกระดับการศึกษา</p>
+            <div class="grid grid-cols-2 gap-1.5 bg-blue-950/60 p-1 rounded-xl border border-white/10">
+                <button id="level-btn-basic" onclick="switchLevel('basic')" class="py-1.5 px-2 rounded-lg font-heading text-xs font-medium transition text-center">ขั้นพื้นฐาน</button>
+                <button id="level-btn-early" onclick="switchLevel('early')" class="py-1.5 px-2 rounded-lg font-heading text-xs font-medium transition text-center">ปฐมวัย</button>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-3.5 py-3 space-y-1.5 overflow-y-auto">
+            <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left"><i class="fa-solid fa-house-laptop w-5 text-center text-base"></i><span>หน้าหลัก (Dashboard)</span></button>
+            <button onclick="switchTab('standards')" id="nav-standards" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left"><i class="fa-solid fa-chart-simple w-5 text-center text-base"></i><span>มาตรฐาน & ตัวชี้วัด</span></button>
+            <button onclick="switchTab('evidence')" id="nav-evidence" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left"><i class="fa-brands fa-google-drive w-5 text-center text-base"></i><span>คลังหลักฐานคลาวด์</span></button>
+            <button onclick="switchTab('actionplan')" id="nav-actionplan" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left"><i class="fa-solid fa-file-signature w-5 text-center text-base"></i><span>SAR</span></button>
+        </nav>
+
+        <div class="p-4 border-t border-white/10 space-y-2.5">
+            <div class="rounded-xl bg-white/10 border border-white/15 p-2.5 space-y-2">
+                <div class="flex items-center justify-between text-xs font-heading">
+                    <span class="text-blue-200">สิทธิ์ปัจจุบัน:</span>
+                    <span id="sidebar-role-badge" class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-semibold text-[11px]">ผู้ชม (อ่านอย่างเดียว)</span>
+                </div>
+                <button id="sidebar-btn-login" onclick="openLoginModal()" class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 font-heading text-xs font-semibold transition"><i class="fa-solid fa-key"></i><span>เข้าสู่ระบบ (แก้ไข / Admin)</span></button>
+                <button id="sidebar-btn-logout" onclick="logoutRole()" class="hidden w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-rose-500/80 hover:bg-rose-500 text-white font-heading text-xs font-semibold transition"><i class="fa-solid fa-right-from-bracket"></i><span>ออกจากระบบ (โหมดผู้ชม)</span></button>
+            </div>
+
+            <div class="admin-only space-y-2.5 pt-1">
+                <p class="text-[10px] uppercase tracking-wider text-amber-300/90 font-heading font-semibold px-1 flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i> เฉพาะผู้ดูแลระบบ (Admin)</p>
+                <a href="https://drive.google.com/drive/folders/1YZQhG1bqty6zYjqYRLtK2lWR2BIiW6Yo" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-heading text-xs font-medium shadow-md transition">
+                    <i class="fa-brands fa-google-drive text-sm"></i><span>เปิด Google Drive หลัก</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                </a>
+                <button onclick="openBackendModal()" class="w-full flex items-center justify-between gap-2 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-heading text-xs font-medium transition">
+                    <span class="flex items-center gap-2 truncate"><i class="fa-solid fa-table text-emerald-300"></i><span>เชื่อมต่อ Google Sheets</span></span>
+                    <span id="sidebar-backend-badge" class="px-1.5 py-0.5 rounded-md bg-white/15 text-[10px] text-blue-100 shrink-0">ในเครื่อง</span>
+                </button>
+                <div class="grid grid-cols-2 gap-2 text-xs font-heading">
+                    <button onclick="backupData()" class="py-2 rounded-xl bg-white/10 hover:bg-white/20">สำรองข้อมูล</button>
+                    <label class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-center cursor-pointer">กู้คืนข้อมูล<input type="file" accept=".json,application/json" onchange="restoreData(event)" class="hidden"></label>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] text-blue-200 px-1">
+                <span class="flex items-center gap-1.5 truncate"><span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span><span id="sync-status-text" class="truncate">บันทึกอัตโนมัติ</span></span>
+                <button onclick="openResetModal()" class="text-blue-200 hover:text-rose-300 transition underline admin-only shrink-0 ml-2">รีเซ็ตข้อมูล</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper lg:ml-72 min-h-screen flex flex-col">
+        <div id="assessor-banner" class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm no-print">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm font-heading font-medium">
+                <span class="bg-white/20 px-2 py-0.5 rounded-lg"><i class="fa-solid fa-eye mr-1"></i>โหมดผู้ชม (อ่านอย่างเดียว)</span>
+                <span>สำหรับผู้ประเมิน สมศ. และผู้เยี่ยมชม สามารถดูแดชบอร์ดและตรวจสอบหลักฐานออนไลน์ได้</span>
+            </div>
+            <button onclick="openLoginModal()" class="px-3 py-1 rounded-lg bg-white text-orange-700 font-heading text-xs font-semibold hover:bg-orange-50 transition"><i class="fa-solid fa-key mr-1"></i>เข้าสู่ระบบ (ผู้แก้ไข / Admin)</button>
+        </div>
+
+        <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 no-print">
+            <div class="flex items-center gap-3 min-w-0">
+                <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100"><i class="fa-solid fa-bars text-xl"></i></button>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 id="page-title" class="font-heading font-semibold text-base sm:text-xl text-slate-800 truncate">หน้าหลัก (Dashboard)</h2>
+                        <span id="header-level-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-heading font-semibold bg-blue-100 text-blue-700">ระดับการศึกษาขั้นพื้นฐาน</span>
+                    </div>
+                    <p id="page-subtitle" class="text-xs text-slate-500 hidden sm:block truncate">ภาพรวมผลการประเมินคุณภาพภายใน มาตรฐานและตัวชี้วัด สมศ.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <span id="header-role-pill" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-heading text-xs font-semibold"><i class="fa-solid fa-eye text-amber-600"></i><span>ผู้ชม</span></span>
+                <button id="btn-header-login" onclick="openLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-heading text-xs font-semibold transition"><i class="fa-solid fa-key"></i><span class="hidden sm:inline">เข้าสู่ระบบ</span></button>
+                <button id="btn-header-logout" onclick="logoutRole()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-heading text-xs font-semibold transition"><i class="fa-solid fa-right-from-bracket"></i><span class="hidden sm:inline">ออกจากระบบ</span></button>
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading text-xs font-medium transition"><i class="fa-solid fa-print"></i><span class="hidden sm:inline">พิมพ์</span></button>
+                <button onclick="exportEvidenceCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading text-xs font-medium shadow-sm transition"><i class="fa-solid fa-file-csv"></i><span class="hidden sm:inline">ส่งออก CSV</span></button>
+            </div>
+        </header>
+
+        <div class="hidden print:flex items-center gap-4 p-6 border-b-2 border-blue-900 mb-4">
+            <img id="print-logo-img" src="" alt="โลโก้โรงเรียน" class="hidden w-16 h-16 object-contain">
+            <div>
+                <h1 class="font-heading text-2xl font-bold text-slate-900">รายงานระบบประกันคุณภาพภายในสถานศึกษา (เตรียมประเมิน สมศ. & SAR)</h1>
+                <p id="print-school-info" class="text-sm text-slate-600 mt-1"></p>
+            </div>
+        </div>
+
+        <main class="flex-1 p-4 sm:p-6 lg:p-7 max-w-7xl w-full mx-auto">
+            <!-- VIEW 1: OVERVIEW -->
+            <section id="view-overview" class="view-section space-y-6">
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-800 text-white p-5 sm:p-6 shadow-lg print-break-inside">
+                    <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div onclick="openSettingsModal()" class="relative group cursor-pointer w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 border-2 border-white/30 flex items-center justify-center shrink-0 overflow-hidden shadow-md">
+                                <img id="hero-logo-img" src="" alt="โลโก้โรงเรียน" class="hidden w-full h-full object-contain bg-white p-1.5" onerror="this.classList.add('hidden'); document.getElementById('hero-logo-default').classList.remove('hidden');">
+                                <i id="hero-logo-default" class="fa-solid fa-school-flag text-amber-300 text-2xl sm:text-3xl"></i>
+                                <div class="assessor-hide absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-[10px] font-heading text-white"><i class="fa-solid fa-camera text-sm mb-0.5"></i><span>เปลี่ยนโลโก้</span></div>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-[11px] font-heading font-medium mb-1">
+                                    <i class="fa-solid fa-sparkles"></i><span>จิตศึกษา พัฒนาความรู้ อยู่อย่างพอเพียง #BKJ School</span>
+                                </div>
+                                <h2 class="font-heading font-bold text-lg sm:text-2xl text-white leading-tight truncate">ระบบประกันคุณภาพภายในสถานศึกษา</h2>
+                                <p class="text-xs sm:text-sm text-blue-100 mt-0.5 flex flex-wrap items-center gap-x-2">
+                                    <span id="hero-school-name" class="font-heading font-semibold text-amber-300">ชื่อโรงเรียน (กดเพื่อแก้ไข)</span>
+                                    <span class="opacity-50">&bull;</span><span id="hero-academic-year">ปีการศึกษา 2568 (สพฐ.)</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+                            <button onclick="openSettingsModal()" class="assessor-hide inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-heading text-xs font-medium transition"><i class="fa-solid fa-image"></i><span>แก้ไขโลโก้ / ข้อมูลโรงเรียน</span></button>
+                            <button onclick="switchLevel(currentLevel === 'basic' ? 'early' : 'basic')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-heading text-xs font-semibold shadow-sm transition"><i class="fa-solid fa-repeat"></i><span id="hero-switch-level-text">สลับไปดูระดับปฐมวัย</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="qa-overview-hub" class="grid grid-cols-1 lg:grid-cols-2 gap-5 print-break-inside"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div onclick="switchTab('standards')" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-blue-500 to-blue-700 shadow-lg hover:-translate-y-0.5 transition print-break-inside">
+                        <div class="flex items-start justify-between"><div><p class="text-xs font-heading text-blue-100">มาตรฐานที่ 1</p><p id="kpi-std1-name" class="text-[11px] text-blue-100/90 mt-0.5 truncate max-w-[160px]">คุณภาพของผู้เรียน</p></div><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-user-graduate text-lg"></i></div></div>
+                        <div class="mt-3 flex items-baseline justify-between"><span id="kpi-std1-pct" class="font-heading text-3xl font-bold">0%</span><span id="kpi-std1-level" class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20">ดี</span></div>
+                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden"><div id="kpi-std1-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+                        <p id="kpi-std1-sub" class="text-[11px] text-blue-100 mt-2">คะแนนเฉลี่ย 0.00 / 5.00</p>
+                    </div>
+                    <div onclick="switchTab('standards')" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg hover:-translate-y-0.5 transition print-break-inside">
+                        <div class="flex items-start justify-between"><div><p class="text-xs font-heading text-emerald-100">มาตรฐานที่ 2</p><p id="kpi-std2-name" class="text-[11px] text-emerald-100/90 mt-0.5 truncate max-w-[160px]">การบริหารและการจัดการ</p></div><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-sitemap text-lg"></i></div></div>
+                        <div class="mt-3 flex items-baseline justify-between"><span id="kpi-std2-pct" class="font-heading text-3xl font-bold">0%</span><span id="kpi-std2-level" class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20">ดี</span></div>
+                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden"><div id="kpi-std2-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+                        <p id="kpi-std2-sub" class="text-[11px] text-emerald-100 mt-2">คะแนนเฉลี่ย 0.00 / 5.00</p>
+                    </div>
+                    <div onclick="switchTab('standards')" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-amber-500 to-orange-600 shadow-lg hover:-translate-y-0.5 transition print-break-inside">
+                        <div class="flex items-start justify-between"><div><p class="text-xs font-heading text-amber-100">มาตรฐานที่ 3</p><p id="kpi-std3-name" class="text-[11px] text-amber-100/90 mt-0.5 truncate max-w-[160px]">การจัดการเรียนการสอน</p></div><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-chalkboard-user text-lg"></i></div></div>
+                        <div class="mt-3 flex items-baseline justify-between"><span id="kpi-std3-pct" class="font-heading text-3xl font-bold">0%</span><span id="kpi-std3-level" class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20">ดี</span></div>
+                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden"><div id="kpi-std3-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+                        <p id="kpi-std3-sub" class="text-[11px] text-amber-100 mt-2">คะแนนเฉลี่ย 0.00 / 5.00</p>
+                    </div>
+                    <div onclick="openSettingsModal()" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-violet-600 to-purple-800 shadow-lg hover:-translate-y-0.5 transition print-break-inside">
+                        <div class="flex items-start justify-between"><div><p class="text-xs font-heading text-purple-100">ความพร้อมรวม สมศ.</p><p id="kpi-target-date-label" class="text-[11px] text-purple-200 mt-0.5">กำหนดประเมิน: -</p></div><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-award text-lg"></i></div></div>
+                        <div class="mt-3 flex items-baseline justify-between"><span id="kpi-overall-pct" class="font-heading text-3xl font-bold">0%</span><span class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20">อีก <strong id="kpi-countdown-days">--</strong> วัน</span></div>
+                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden"><div id="kpi-overall-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+                        <p id="kpi-evidence-summary" class="text-[11px] text-purple-100 mt-2">หลักฐานคลาวด์ครบ 0 / 0 รายการ</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-heading font-semibold text-lg text-slate-800">ความคืบหน้าเอกสารรายตัวชี้วัด</h3>
+                    <p class="text-sm text-slate-500 mb-3">นับเมื่อมีหลักฐานสถานะ “อัปโหลดครบแล้ว” อย่างน้อย 1 รายการ</p>
+                    <div id="doc-progress" class="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 print-break-inside"><div id="target-progress"></div></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs print-break-inside">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div><h3 class="font-heading font-semibold text-base text-slate-800">ผลการประเมินรายมาตรฐาน</h3><p class="text-xs text-slate-500">เปรียบเทียบคะแนนปัจจุบันกับค่าเป้าหมาย (เต็ม 5.00)</p></div>
+                            <div class="inline-flex bg-slate-100 p-1 rounded-xl no-print">
+                                <button id="btn-chart-bar" onclick="setChartType('bar')" class="px-2.5 py-1 rounded-lg text-xs font-heading font-medium bg-white text-blue-700 shadow-2xs transition"><i class="fa-solid fa-chart-column mr-1"></i>แท่ง</button>
+                                <button id="btn-chart-radar" onclick="setChartType('radar')" class="px-2.5 py-1 rounded-lg text-xs font-heading font-medium text-slate-500 hover:text-slate-700 transition"><i class="fa-solid fa-spider mr-1"></i>เรดาร์</button>
+                            </div>
+                        </div>
+                        <div class="relative h-64 w-full"><canvas id="standardsChart"></canvas></div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs print-break-inside">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div><h3 class="font-heading font-semibold text-base text-slate-800">แนวโน้มผลการประเมิน (3 ปีย้อนหลัง)</h3><p class="text-xs text-slate-500">พัฒนาการคะแนนเฉลี่ยรายมาตรฐาน ปีการศึกษา 2566 – 2568</p></div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-heading text-[11px] font-semibold">จากข้อมูลที่กรอก</span>
+                        </div>
+                        <div class="relative h-64 w-full"><canvas id="trendChart"></canvas></div>
+                        <details class="mt-3 assessor-hide no-print">
+                            <summary class="cursor-pointer text-xs font-heading text-blue-700">กรอกคะแนนเฉลี่ยปีก่อน (1–5)</summary>
+                            <div id="history-inputs" class="mt-2 space-y-2"></div>
+                        </details>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between print-break-inside">
+                        <div class="mb-3"><h3 class="font-heading font-semibold text-base text-slate-800">สรุปผลการประเมินรายมาตรฐาน</h3><p class="text-xs text-slate-500">สัดส่วนคะแนนคุณภาพทั้ง 3 มาตรฐาน</p></div>
+                        <div class="relative h-52 w-full flex items-center justify-center my-1"><canvas id="summaryDoughnutChart"></canvas></div>
+                        <div id="summary-doughnut-legend" class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100"></div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between print-break-inside">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div><h3 class="font-heading font-semibold text-base text-slate-800">หลักฐานประกอบตัวชี้วัด (บนระบบคลาวด์)</h3><p class="text-xs text-slate-500">คลิกที่ประเภทสื่อเพื่อเข้าดูและตรวจสอบหลักฐานได้ทันที</p></div>
+                            <button onclick="switchTab('evidence')" class="text-xs font-heading font-semibold text-blue-600 hover:underline no-print">ดูคลังทั้งหมด &rarr;</button>
+                        </div>
+                        <div id="evidence-media-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1"></div>
+                    </div>
+                </div>
+
+                <div class="admin-only bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs print-break-inside">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i class="fa-brands fa-google-drive text-2xl"></i></div>
+                            <div><h3 class="font-heading font-semibold text-base sm:text-lg text-slate-800">โครงสร้างแฟ้มจัดเก็บงานบนระบบคลาวด์ (Google Drive)</h3><p class="text-xs text-slate-500">เฉพาะผู้ดูแลระบบ (Admin)</p></div>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1YZQhG1bqty6zYjqYRLtK2lWR2BIiW6Yo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-heading text-xs sm:text-sm font-medium transition shrink-0 no-print">
+                            <i class="fa-solid fa-folder-open text-amber-300"></i><span>เปิดโฟลเดอร์หลัก</span>
+                        </a>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 grid grid-cols-12 text-xs font-heading font-semibold text-slate-500">
+                            <div class="col-span-7 sm:col-span-6">ชื่อโฟลเดอร์</div><div class="col-span-3 hidden sm:block">ความคืบหน้า</div><div class="col-span-5 sm:col-span-3 text-right">การเข้าถึง</div>
+                        </div>
+                        <div id="cloud-folder-list" class="divide-y divide-slate-100 text-sm"></div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-gradient-to-r from-slate-800 via-blue-950 to-slate-900 text-white p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-quote-left text-amber-400 text-2xl opacity-80 hidden sm:block"></i>
+                        <p class="font-heading text-sm sm:text-base font-medium text-blue-50">“จิตศึกษา พัฒนาความรู้ อยู่อย่างพอเพียง”</p>
+                    </div>
+                    <span class="text-xs font-heading text-amber-300 bg-white/10 px-3 py-1 rounded-full shrink-0">#BKJ School</span>
+                </div>
+            </section>
+
+            <!-- VIEW 2: STANDARDS -->
+            <section id="view-standards" class="view-section hidden space-y-5">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 id="standards-view-heading" class="font-heading font-semibold text-lg text-slate-800">มาตรฐานและตัวชี้วัด</h3>
+                        <p class="text-sm text-slate-500">กดตัวเลข 1–5 เพื่อบันทึกผลประเมินและเป้าหมาย</p>
+                    </div>
+                    <div class="text-right"><p class="text-xs text-slate-500">คะแนนเฉลี่ยรวม</p><p class="font-heading text-2xl font-bold text-blue-700"><span id="standards-total-avg">0.00</span> / 5</p></div>
+                </div>
+                <div id="standards-container" class="space-y-5"></div>
+            </section>
+
+            <!-- VIEW 3: EVIDENCE -->
+            <section id="view-evidence" class="view-section hidden space-y-5">
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 no-print">
+                    <button onclick="setMediaFilter('all')" id="pill-media-all" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white"><div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div><div><p class="font-heading text-xs font-semibold">ทั้งหมด</p><p id="count-media-all" class="text-xs text-slate-400">0 รายการ</p></div></button>
+                    <button onclick="setMediaFilter('pdf')" id="pill-media-pdf" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white"><div class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-file-pdf"></i></div><div><p class="font-heading text-xs font-semibold">ไฟล์ PDF</p><p id="count-media-pdf" class="text-xs text-slate-400">0 รายการ</p></div></button>
+                    <button onclick="setMediaFilter('image')" id="pill-media-image" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white"><div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center"><i class="fa-solid fa-images"></i></div><div><p class="font-heading text-xs font-semibold">รูปภาพกิจกรรม</p><p id="count-media-image" class="text-xs text-slate-400">0 รายการ</p></div></button>
+                    <button onclick="setMediaFilter('video')" id="pill-media-video" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white"><div class="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-video"></i></div><div><p class="font-heading text-xs font-semibold">คลิปวิดีโอ</p><p id="count-media-video" class="text-xs text-slate-400">0 รายการ</p></div></button>
+                    <button onclick="setMediaFilter('doc')" id="pill-media-doc" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white col-span-2 sm:col-span-1"><div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-file-lines"></i></div><div><p class="font-heading text-xs font-semibold">เอกสาร / อื่นๆ</p><p id="count-media-doc" class="text-xs text-slate-400">0 รายการ</p></div></button>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="relative flex-1 max-w-md">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="evidence-search" oninput="renderEvidenceTable()" placeholder="ค้นหาชื่อหลักฐาน, ตัวชี้วัด, ผู้รับผิดชอบ..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="filter-standard" onchange="renderEvidenceTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option value="all">ทุกมาตรฐาน</option><option value="1">มาตรฐานที่ 1</option><option value="2">มาตรฐานที่ 2</option><option value="3">มาตรฐานที่ 3</option></select>
+                            <select id="filter-status" onchange="renderEvidenceTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option value="all">ทุกสถานะ</option><option value="not_started">รออัปโหลด</option><option value="in_progress">กำลังจัดทำ</option><option value="completed">อัปโหลดครบแล้ว</option></select>
+                            <button onclick="openEvidenceModal()" class="assessor-hide inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading text-sm font-medium transition"><i class="fa-solid fa-cloud-arrow-up"></i><span>เพิ่มหลักฐานใหม่</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-heading text-xs uppercase">
+                                    <th class="py-3.5 px-4">ชื่อหลักฐาน</th><th class="py-3.5 px-4 w-28">ประเภทสื่อ</th><th class="py-3.5 px-4 w-32">มฐ. / ตัวชี้วัด</th><th class="py-3.5 px-4 w-36">ผู้รับผิดชอบ</th><th class="py-3.5 px-4 w-40">สถานะ</th><th class="py-3.5 px-4 w-32 text-center no-print">เปิดดูคลาวด์</th><th class="py-3.5 px-4 w-24 text-right no-print assessor-hide">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="evidence-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                    <div id="evidence-empty-state" class="hidden py-12 text-center text-slate-400"><i class="fa-solid fa-folder-open text-4xl mb-3 text-slate-300"></i><p class="font-heading text-sm">ไม่พบรายการหลักฐาน</p></div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: SAR & ACTION PLAN -->
+            <section id="view-actionplan" class="view-section hidden space-y-6">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div><h3 class="font-heading font-semibold text-lg text-slate-800">รายงานการประเมินตนเองของสถานศึกษา (SAR)</h3><p class="text-xs sm:text-sm text-slate-500">แบ่งข้อมูลตามระดับปฐมวัยและประถมศึกษา</p></div>
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl gap-1 shrink-0 no-print">
+                            <button id="sar-tab-early" onclick="setSarViewFilter('early')" class="px-3 py-1.5 rounded-lg font-heading text-xs font-semibold transition">ปฐมวัย</button>
+                            <button id="sar-tab-basic" onclick="setSarViewFilter('basic')" class="px-3 py-1.5 rounded-lg font-heading text-xs font-semibold transition">ประถมศึกษา</button>
+                            <button id="sar-tab-both" onclick="setSarViewFilter('both')" class="px-3 py-1.5 rounded-lg font-heading text-xs font-semibold transition">ทั้ง 2 ระดับ</button>
+                        </div>
+                    </div>
+                    <div id="sar-levels-container" class="space-y-6"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div><h3 class="font-heading font-semibold text-lg text-slate-800">แผนปฏิบัติการจัดทำ SAR และเตรียมรับการประเมิน สมศ.</h3></div>
+                        <button onclick="openActionModal()" class="assessor-hide inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading text-sm font-medium no-print"><i class="fa-solid fa-plus"></i><span>เพิ่มขั้นตอนใหม่</span></button>
+                    </div>
+                    <div class="flex items-center justify-between text-sm mb-1.5"><span class="font-heading font-medium text-slate-700">ความคืบหน้าแผนปฏิบัติการ</span><span id="actionplan-percent-text" class="font-heading font-bold text-emerald-600">0%</span></div>
+                    <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden"><div id="actionplan-progress-bar" class="bg-gradient-to-r from-blue-600 to-emerald-500 h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+                </div>
+                <div id="actionplan-list" class="space-y-3.5"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODALS -->
+    <div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-heading font-semibold text-lg text-slate-800">เข้าสู่ระบบจัดการข้อมูล</h3>
+                <button onclick="closeModal('modal-login')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">&bull; <strong>ผู้แก้ไข (Editor):</strong> แก้ไขคะแนน แนบหลักฐาน และสรุป SAR<br>&bull; <strong>ผู้ดูแลระบบ (Admin):</strong> แก้ไขได้ทั้งหมด + เชื่อม Drive/Sheets + สำรอง/กู้คืนข้อมูล</p>
+            <form id="form-login" onsubmit="submitLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">รหัสผ่าน</label>
+                    <input type="password" id="login-password-input" required placeholder="กรอกรหัสผ่าน..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    <p id="login-error-msg" class="hidden text-xs text-rose-600 mt-1.5 font-medium"></p>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeModal('modal-login')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600 hover:bg-slate-100">ยกเลิก</button>
+                    <button type="submit" id="btn-login-submit" class="px-5 py-2 rounded-xl text-sm font-heading font-medium bg-blue-600 hover:bg-blue-700 text-white">ยืนยันเข้าสู่ระบบ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4"><h3 class="font-heading font-semibold text-lg">ตั้งค่าโลโก้ & ข้อมูลสถานศึกษา</h3><button onclick="closeModal('modal-settings')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+            <form id="form-settings" onsubmit="saveSettings(event)" class="space-y-4">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-2">โลโก้โรงเรียน</label>
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-white border flex items-center justify-center overflow-hidden shrink-0"><img id="preview-logo-img" src="" class="hidden w-full h-full object-contain p-1"><i id="preview-logo-default" class="fa-solid fa-graduation-cap text-slate-400 text-2xl"></i></div>
+                        <div class="flex-1 space-y-2">
+                            <div class="flex flex-wrap gap-2">
+                                <label for="input-logo-file" class="cursor-pointer px-3 py-1.5 rounded-xl bg-blue-600 text-white font-heading text-xs">อัปโหลดรูป</label>
+                                <input type="file" id="input-logo-file" accept="image/*" onchange="handleLogoFileUpload(event)" class="hidden">
+                                <button type="button" onclick="clearLogoPreview()" class="px-2.5 py-1.5 rounded-xl bg-slate-200 text-xs font-heading">ค่าเริ่มต้น</button>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="url" id="input-logo-url" oninput="handleLogoUrlInput()" placeholder="หรือวางลิงก์รูปโลโก้ (https://...)" class="mt-3 w-full px-3 py-2 rounded-xl border bg-white text-xs">
+                </div>
+                <div><label class="block text-sm font-heading font-medium mb-1">ชื่อสถานศึกษา</label><input type="text" id="input-school-name" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                <div><label class="block text-sm font-heading font-medium mb-1">ปีการศึกษา / สังกัด</label><input type="text" id="input-academic-year" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                <div><label class="block text-sm font-heading font-medium mb-1">กำหนดวันประเมิน สมศ.</label><input type="date" id="input-target-date" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('modal-settings')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600">ยกเลิก</button><button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading bg-blue-600 text-white">บันทึกข้อมูล</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-evidence" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4"><h3 id="modal-evidence-title" class="font-heading font-semibold text-lg">เพิ่มหลักฐาน</h3><button onclick="closeModal('modal-evidence')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+            <form id="form-evidence" onsubmit="saveEvidence(event)" class="space-y-4">
+                <input type="hidden" id="ev-id">
+                <div><label class="block text-sm font-heading font-medium mb-1">ชื่อหลักฐาน *</label><input type="text" id="ev-title" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div><label class="block text-sm font-heading font-medium mb-1">มาตรฐาน</label><select id="ev-standard" onchange="onEvidenceStandardChange()" class="w-full px-3 py-2.5 rounded-xl border text-sm bg-white"><option value="1">มาตรฐานที่ 1</option><option value="2">มาตรฐานที่ 2</option><option value="3">มาตรฐานที่ 3</option></select></div>
+                    <div><label class="block text-sm font-heading font-medium mb-1">ตัวชี้วัด</label><input type="text" id="ev-indicator" placeholder="เช่น 1.1" class="w-full px-3 py-2.5 rounded-xl border text-sm"></div>
+                    <div><label class="block text-sm font-heading font-medium mb-1">ประเภทสื่อ</label><select id="ev-media" class="w-full px-3 py-2.5 rounded-xl border text-sm bg-white"><option value="pdf">ไฟล์ PDF</option><option value="image">รูปภาพกิจกรรม</option><option value="video">คลิปวิดีโอ</option><option value="doc">เอกสาร / อื่นๆ</option></select></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="block text-sm font-heading font-medium mb-1">ผู้รับผิดชอบ *</label><input type="text" id="ev-owner" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                    <div><label class="block text-sm font-heading font-medium mb-1">สถานะ</label><select id="ev-status" class="w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white"><option value="not_started">รออัปโหลด</option><option value="in_progress">กำลังจัดทำ</option><option value="completed">อัปโหลดครบแล้ว</option></select></div>
+                </div>
+                <div><label class="block text-sm font-heading font-medium mb-1">ลิงก์ Google Drive / คลาวด์</label><input type="url" id="ev-drive-url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-dashed border-slate-300">
+                    <label class="block text-sm font-heading font-medium mb-1.5">แนบไฟล์เอกสารจากเครื่อง</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="ev-file" class="cursor-pointer px-3 py-1.5 rounded-lg bg-blue-600 text-white font-heading text-xs">เลือกไฟล์</label>
+                        <input type="file" id="ev-file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.mp4,.txt" onchange="handleEvidenceFileUpload(event)" class="hidden">
+                        <span id="ev-file-name" class="text-xs text-slate-500 truncate max-w-[220px]">ยังไม่ได้เลือกไฟล์</span>
+                        <button type="button" id="ev-file-clear" onclick="clearEvidenceFile()" class="hidden px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-heading">ลบไฟล์แนบ</button>
+                    </div>
+                </div>
+                <div><label class="block text-sm font-heading font-medium mb-1">หมายเหตุ</label><input type="text" id="ev-note" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('modal-evidence')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600">ยกเลิก</button><button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading bg-emerald-600 text-white">บันทึกหลักฐาน</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-action" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4"><h3 class="font-heading font-semibold text-lg">เพิ่มขั้นตอนในแผนปฏิบัติการ</h3><button onclick="closeModal('modal-action')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+            <form id="form-action" onsubmit="saveActionStep(event)" class="space-y-4">
+                <div><label class="block text-sm font-heading font-medium mb-1">ชื่อขั้นตอน *</label><input type="text" id="act-title" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                <div><label class="block text-sm font-heading font-medium mb-1">ช่วงเวลา</label><input type="text" id="act-period" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                <div><label class="block text-sm font-heading font-medium mb-1">ผู้รับผิดชอบ</label><input type="text" id="act-owner" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                <div><label class="block text-sm font-heading font-medium mb-1">รายละเอียด</label><textarea id="act-desc" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></textarea></div>
+                <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('modal-action')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600">ยกเลิก</button><button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading bg-blue-600 text-white">เพิ่มขั้นตอน</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-triangle-exclamation text-xl"></i></div>
+            <h3 id="confirm-title" class="font-heading font-semibold text-lg mb-2">ยืนยันการดำเนินการ</h3>
+            <p id="confirm-message" class="text-sm text-slate-500 mb-6"></p>
+            <div class="flex justify-center gap-3"><button onclick="closeModal('modal-confirm')" class="px-4 py-2 rounded-xl text-sm font-heading bg-slate-100">ยกเลิก</button><button id="confirm-ok-btn" class="px-5 py-2 rounded-xl text-sm font-heading bg-rose-600 text-white">ยืนยัน</button></div>
+        </div>
+    </div>
+
+    <div id="modal-backend" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between gap-3">
+                <h3 class="font-heading font-semibold text-lg">เชื่อมต่อหลังบ้าน Google Sheets (Admin เท่านั้น)</h3>
+                <button onclick="closeModal('modal-backend')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-backend" onsubmit="saveBackendConfig(event)" class="space-y-4">
+                <div><label class="block text-sm font-heading font-medium mb-1">Google Apps Script Web App URL</label><input type="url" id="backend-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                    <div><label class="block text-sm font-heading font-medium mb-1">API Key (ไม่บังคับ)</label><input type="password" id="backend-key" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
+                    <label class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border cursor-pointer text-sm"><input type="checkbox" id="backend-autosync" checked class="w-4 h-4 accent-emerald-600"><span class="font-heading text-xs">ซิงค์อัตโนมัติ</span></label>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-heading text-xs">บันทึกการตั้งค่า</button>
+                        <button type="button" onclick="syncFromCloud(false)" class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 font-heading text-xs">ดึงข้อมูลจากชีต</button>
+                        <button type="button" onclick="pushToCloud(false)" class="admin-only px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 font-heading text-xs">ส่งข้อมูลขึ้นชีตทันที</button>
+                    </div>
+                    <button type="button" onclick="disconnectBackend()" class="admin-only px-3 py-2 rounded-xl text-xs font-heading text-rose-600">ยกเลิกการเชื่อมต่อ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 no-print"></div>
+
+    <!-- เชื่อมต่อไฟล์ app.js -->
+    <script src="app.js"></script>
+</body>
+</html>
