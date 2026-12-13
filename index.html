@@ -3,49 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบประกันคุณภาพภายในสถานศึกษา สมศ. & SAR | #BKJ School</title>
+    <title>ระบบประกันคุณภาพภายในสถานศึกษา สมศ. & SAR | Smart School Dashboard</title>
+    <meta name="description" content="แดชบอร์ดระบบประกันคุณภาพภายในสถานศึกษา เตรียมรับการประเมิน สมศ. และจัดทำรายงาน SAR พร้อมคลังหลักฐานออนไลน์บน Google Drive">
+    <meta property="og:title" content="ระบบประกันคุณภาพภายในสถานศึกษา สมศ. & SAR | Smart School Dashboard">
+    <meta property="og:description" content="ติดตามมาตรฐาน ตัวชี้วัด แนวโน้มผลประเมิน 3 ปี คลังหลักฐานคลาวด์ และแผนงาน SAR ในหน้าเดียว">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e3a8a'/%3E%3Cpath d='M32 14L8 26l24 12 24-12-24-12zm-14 17v11c0 4 6.3 8 14 8s14-4 14-8V31l-14 7-14-7z' fill='%23fbbf24'/%3E%3C/svg%3E">
 
+    <!-- Google Fonts: Prompt & Sarabun -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
     <script>
-        if (window.tailwind) tailwind.config = {
-            theme: { extend: { fontFamily: { heading: ['Prompt', 'sans-serif'], sans: ['Sarabun', 'sans-serif'] } } }
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Prompt', 'sans-serif'],
+                        sans: ['Sarabun', 'sans-serif'],
+                    }
+                }
+            }
         }
     </script>
 
     <style>
-        body { font-family: 'Sarabun', sans-serif; background-color: #f0f4f8; }
-        h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Prompt', sans-serif; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        .view-section { animation: fadeIn 0.25s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-        body.assessor-mode .assessor-hide { display: none !important; }
-        body:not(.role-admin) .admin-only { display: none !important; }
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f0f4f8;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .view-section {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Assessor Read-Only Mode */
+        body.assessor-mode .assessor-hide {
+            display: none !important;
+        }
         @media print {
-            .no-print { display: none !important; }
-            body { background-color: #ffffff !important; }
-            .main-wrapper { margin-left: 0 !important; }
-            .print-break-inside { break-inside: avoid; }
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+            .main-wrapper {
+                margin-left: 0 !important;
+            }
+            .print-break-inside {
+                break-inside: avoid;
+            }
         }
     </style>
 </head>
-<body class="assessor-mode role-viewer text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+<body class="text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
 
-    <div id="sidebar-overlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:hidden no-print"></div>
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden no-print"></div>
 
-    <!-- Sidebar -->
+    <!-- Sidebar Navigation (Royal Blue Smart School Theme) -->
     <aside id="sidebar" class="fixed top-0 left-0 z-50 h-screen w-72 bg-gradient-to-b from-blue-800 via-blue-900 to-indigo-950 text-white transition-transform duration-300 -translate-x-full lg:translate-x-0 flex flex-col shadow-2xl no-print">
+        <!-- Brand Header -->
         <div class="p-5 border-b border-white/10 flex items-center justify-between">
-            <div onclick="openSettingsModal()" class="flex items-center gap-3 cursor-pointer group min-w-0">
-                <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 flex items-center justify-center shadow-lg shrink-0 overflow-hidden ring-2 ring-white/25 group-hover:ring-amber-300 transition">
+            <div onclick="openSettingsModal()" class="flex items-center gap-3 cursor-pointer group min-w-0" title="คลิกเพื่อแก้ไขโลโก้และชื่อโรงเรียน">
+                <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0 overflow-hidden ring-2 ring-white/25 group-hover:ring-amber-300 transition">
                     <img id="sidebar-logo-img" src="" alt="โลโก้โรงเรียน" class="hidden w-full h-full object-contain bg-white p-1" onerror="this.classList.add('hidden'); document.getElementById('sidebar-logo-default').classList.remove('hidden');">
                     <i id="sidebar-logo-default" class="fa-solid fa-graduation-cap text-blue-950 text-xl"></i>
                 </div>
@@ -54,97 +105,125 @@
                     <p class="text-[11px] text-blue-200 font-light truncate">เตรียมประเมิน สมศ. & SAR</p>
                 </div>
             </div>
-            <button onclick="toggleMobileSidebar()" class="lg:hidden text-blue-200 hover:text-white p-2"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <button onclick="toggleMobileSidebar()" class="lg:hidden text-blue-200 hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
         </div>
 
+        <!-- School Profile Card -->
         <div class="px-4 pt-4 pb-2">
             <div onclick="openSettingsModal()" class="bg-white/10 hover:bg-white/15 transition cursor-pointer rounded-2xl p-3.5 border border-white/15">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[10px] uppercase tracking-wider text-amber-300 font-heading font-semibold flex items-center gap-1"><i class="fa-solid fa-school"></i> ข้อมูลสถานศึกษา</span>
+                    <span class="text-[10px] uppercase tracking-wider text-amber-300 font-heading font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-school"></i> ข้อมูลสถานศึกษา
+                    </span>
                     <i class="fa-solid fa-pen-to-square text-xs text-blue-200 assessor-hide"></i>
                 </div>
-                <p id="sidebar-school-name" class="font-heading text-sm font-semibold text-white truncate">ชื่อโรงเรียน (กดเพื่อแก้ไข)</p>
+                <p id="sidebar-school-name" class="font-heading text-sm font-semibold text-white truncate">โรงเรียนประถมศึกษาตัวอย่าง</p>
                 <p id="sidebar-academic-year" class="text-xs text-blue-200 mt-0.5 truncate">ปีการศึกษา 2568</p>
             </div>
         </div>
 
+        <!-- Education Level Switcher inside Sidebar -->
         <div class="px-4 py-2">
             <p class="text-[11px] font-heading text-blue-200/80 mb-1.5 px-1">เลือกระดับการศึกษา</p>
             <div class="grid grid-cols-2 gap-1.5 bg-blue-950/60 p-1 rounded-xl border border-white/10">
-                <button id="level-btn-basic" onclick="switchLevel('basic')" class="py-1.5 px-2 rounded-lg font-heading text-xs font-medium transition text-center">ขั้นพื้นฐาน</button>
-                <button id="level-btn-early" onclick="switchLevel('early')" class="py-1.5 px-2 rounded-lg font-heading text-xs font-medium transition text-center">ปฐมวัย</button>
+                <button id="level-btn-basic" onclick="switchLevel('basic')" class="py-1.5 px-2 rounded-lg font-heading text-xs font-medium transition text-center">
+                    ขั้นพื้นฐาน
+                </button>
+                <button id="level-btn-early" onclick="switchLevel('early')" class="py-1.5 px-2 rounded-lg font-heading text-xs font-medium transition text-center">
+                    ปฐมวัย
+                </button>
             </div>
         </div>
 
+        <!-- Navigation Menu -->
         <nav class="flex-1 px-3.5 py-3 space-y-1.5 overflow-y-auto">
-            <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left"><i class="fa-solid fa-house-laptop w-5 text-center text-base"></i><span>หน้าหลัก (Dashboard)</span></button>
-            <button onclick="switchTab('standards')" id="nav-standards" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left"><i class="fa-solid fa-chart-simple w-5 text-center text-base"></i><span>มาตรฐาน & ตัวชี้วัด</span></button>
-            <button onclick="switchTab('evidence')" id="nav-evidence" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left"><i class="fa-brands fa-google-drive w-5 text-center text-base"></i><span>คลังหลักฐานคลาวด์</span></button>
-            <button onclick="switchTab('actionplan')" id="nav-actionplan" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left"><i class="fa-solid fa-file-signature w-5 text-center text-base"></i><span>SAR</span></button>
+            <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left">
+                <i class="fa-solid fa-house-laptop w-5 text-center text-base"></i>
+                <span>หน้าหลัก (Dashboard)</span>
+            </button>
+            <button onclick="switchTab('standards')" id="nav-standards" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left">
+                <i class="fa-solid fa-chart-simple w-5 text-center text-base"></i>
+                <span>มาตรฐาน & ตัวชี้วัด</span>
+            </button>
+            <button onclick="switchTab('evidence')" id="nav-evidence" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left">
+                <i class="fa-brands fa-google-drive w-5 text-center text-base"></i>
+                <span>คลังหลักฐานคลาวด์</span>
+            </button>
+            <button onclick="switchTab('actionplan')" id="nav-actionplan" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-heading text-sm font-medium transition-all text-left">
+                <i class="fa-solid fa-file-signature w-5 text-center text-base"></i>
+                <span>รายงาน SAR & แผนงาน</span>
+            </button>
         </nav>
 
+        <!-- Sidebar Footer -->
         <div class="p-4 border-t border-white/10 space-y-2.5">
-            <div class="rounded-xl bg-white/10 border border-white/15 p-2.5 space-y-2">
-                <div class="flex items-center justify-between text-xs font-heading">
-                    <span class="text-blue-200">สิทธิ์ปัจจุบัน:</span>
-                    <span id="sidebar-role-badge" class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-semibold text-[11px]">ผู้ชม (อ่านอย่างเดียว)</span>
-                </div>
-                <button id="sidebar-btn-login" onclick="openLoginModal()" class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 font-heading text-xs font-semibold transition"><i class="fa-solid fa-key"></i><span>เข้าสู่ระบบ (แก้ไข / Admin)</span></button>
-                <button id="sidebar-btn-logout" onclick="logoutRole()" class="hidden w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-rose-500/80 hover:bg-rose-500 text-white font-heading text-xs font-semibold transition"><i class="fa-solid fa-right-from-bracket"></i><span>ออกจากระบบ (โหมดผู้ชม)</span></button>
-            </div>
-
-            <div class="admin-only space-y-2.5 pt-1">
-                <p class="text-[10px] uppercase tracking-wider text-amber-300/90 font-heading font-semibold px-1 flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i> เฉพาะผู้ดูแลระบบ (Admin)</p>
-                <a href="https://drive.google.com/drive/folders/1YZQhG1bqty6zYjqYRLtK2lWR2BIiW6Yo" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-heading text-xs font-medium shadow-md transition">
-                    <i class="fa-brands fa-google-drive text-sm"></i><span>เปิด Google Drive หลัก</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
-                </a>
-                <button onclick="openBackendModal()" class="w-full flex items-center justify-between gap-2 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-heading text-xs font-medium transition">
-                    <span class="flex items-center gap-2 truncate"><i class="fa-solid fa-table text-emerald-300"></i><span>เชื่อมต่อ Google Sheets</span></span>
-                    <span id="sidebar-backend-badge" class="px-1.5 py-0.5 rounded-md bg-white/15 text-[10px] text-blue-100 shrink-0">ในเครื่อง</span>
-                </button>
-                <div class="grid grid-cols-2 gap-2 text-xs font-heading">
-                    <button onclick="backupData()" class="py-2 rounded-xl bg-white/10 hover:bg-white/20">สำรองข้อมูล</button>
-                    <label class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-center cursor-pointer">กู้คืนข้อมูล<input type="file" accept=".json,application/json" onchange="restoreData(event)" class="hidden"></label>
-                </div>
-            </div>
-
+            <a href="https://drive.google.com/drive/folders/1V88p1XlpDFURrGkTRiOSVk3IbfaSKBml" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-heading text-xs font-medium shadow-md shadow-emerald-900/30 transition">
+                <i class="fa-brands fa-google-drive text-sm"></i>
+                <span>เปิด Google Drive หลัก</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+            </a>
             <div class="flex items-center justify-between text-[11px] text-blue-200 px-1">
-                <span class="flex items-center gap-1.5 truncate"><span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span><span id="sync-status-text" class="truncate">บันทึกอัตโนมัติ</span></span>
-                <button onclick="openResetModal()" class="text-blue-200 hover:text-rose-300 transition underline admin-only shrink-0 ml-2">รีเซ็ตข้อมูล</button>
+                <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    บันทึกอัตโนมัติ
+                </span>
+                <button onclick="openResetModal()" class="text-blue-200 hover:text-rose-300 transition underline assessor-hide">รีเซ็ตข้อมูล</button>
             </div>
         </div>
     </aside>
 
-    <!-- Main Wrapper -->
+    <!-- Main Content Wrapper -->
     <div class="main-wrapper lg:ml-72 min-h-screen flex flex-col">
-        <div id="assessor-banner" class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm no-print">
+        <!-- Assessor Mode Banner (Hidden by default) -->
+        <div id="assessor-banner" class="hidden bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm no-print">
             <div class="flex items-center gap-2.5 text-xs sm:text-sm font-heading font-medium">
-                <span class="bg-white/20 px-2 py-0.5 rounded-lg"><i class="fa-solid fa-eye mr-1"></i>โหมดผู้ชม (อ่านอย่างเดียว)</span>
-                <span>สำหรับผู้ประเมิน สมศ. และผู้เยี่ยมชม สามารถดูแดชบอร์ดและตรวจสอบหลักฐานออนไลน์ได้</span>
+                <span class="bg-white/20 px-2 py-0.5 rounded-lg"><i class="fa-solid fa-user-shield mr-1"></i>โหมดผู้ประเมิน สมศ.</span>
+                <span>กำลังแสดงผลแบบอ่านอย่างเดียว สำหรับตรวจสอบแดชบอร์ดและเปิดดูหลักฐานออนไลน์ผ่านระบบคลาวด์</span>
             </div>
-            <button onclick="openLoginModal()" class="px-3 py-1 rounded-lg bg-white text-orange-700 font-heading text-xs font-semibold hover:bg-orange-50 transition"><i class="fa-solid fa-key mr-1"></i>เข้าสู่ระบบ (ผู้แก้ไข / Admin)</button>
+            <button onclick="toggleAssessorMode()" class="px-3 py-1 rounded-lg bg-white text-orange-700 font-heading text-xs font-semibold hover:bg-orange-50 transition">
+                ออกจากโหมดผู้ประเมิน
+            </button>
         </div>
 
+        <!-- Top Header -->
         <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 no-print">
             <div class="flex items-center gap-3 min-w-0">
-                <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100"><i class="fa-solid fa-bars text-xl"></i></button>
+                <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
                 <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                         <h2 id="page-title" class="font-heading font-semibold text-base sm:text-xl text-slate-800 truncate">หน้าหลัก (Dashboard)</h2>
-                        <span id="header-level-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-heading font-semibold bg-blue-100 text-blue-700">ระดับการศึกษาขั้นพื้นฐาน</span>
+                        <span id="header-level-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-heading font-semibold bg-blue-100 text-blue-700">
+                            ระดับการศึกษาขั้นพื้นฐาน
+                        </span>
                     </div>
                     <p id="page-subtitle" class="text-xs text-slate-500 hidden sm:block truncate">ภาพรวมผลการประเมินคุณภาพภายใน มาตรฐานและตัวชี้วัด สมศ.</p>
                 </div>
             </div>
+
             <div class="flex items-center gap-2 shrink-0">
-                <span id="header-role-pill" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-heading text-xs font-semibold"><i class="fa-solid fa-eye text-amber-600"></i><span>ผู้ชม</span></span>
-                <button id="btn-header-login" onclick="openLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-heading text-xs font-semibold transition"><i class="fa-solid fa-key"></i><span class="hidden sm:inline">เข้าสู่ระบบ</span></button>
-                <button id="btn-header-logout" onclick="logoutRole()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-heading text-xs font-semibold transition"><i class="fa-solid fa-right-from-bracket"></i><span class="hidden sm:inline">ออกจากระบบ</span></button>
-                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading text-xs font-medium transition"><i class="fa-solid fa-print"></i><span class="hidden sm:inline">พิมพ์</span></button>
-                <button onclick="exportEvidenceCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading text-xs font-medium shadow-sm transition"><i class="fa-solid fa-file-csv"></i><span class="hidden sm:inline">ส่งออก CSV</span></button>
+                <!-- Assessor Mode Toggle -->
+                <button id="btn-assessor-toggle" onclick="toggleAssessorMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-heading text-xs font-semibold transition" title="สลับมุมมองสำหรับผู้ประเมิน สมศ.">
+                    <i class="fa-solid fa-eye"></i>
+                    <span class="hidden md:inline">โหมดผู้ประเมิน สมศ.</span>
+                </button>
+                <!-- Print -->
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading text-xs font-medium transition">
+                    <i class="fa-solid fa-print"></i>
+                    <span class="hidden sm:inline">พิมพ์</span>
+                </button>
+                <!-- Export CSV -->
+                <button onclick="exportEvidenceCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading text-xs font-medium shadow-sm shadow-blue-500/20 transition">
+                    <i class="fa-solid fa-file-csv"></i>
+                    <span class="hidden sm:inline">ส่งออก CSV</span>
+                </button>
             </div>
         </header>
 
+        <!-- Print-Only Header -->
         <div class="hidden print:flex items-center gap-4 p-6 border-b-2 border-blue-900 mb-4">
             <img id="print-logo-img" src="" alt="โลโก้โรงเรียน" class="hidden w-16 h-16 object-contain">
             <div>
@@ -153,344 +232,1948 @@
             </div>
         </div>
 
+        <!-- Main Views Container -->
         <main class="flex-1 p-4 sm:p-6 lg:p-7 max-w-7xl w-full mx-auto">
-            <!-- VIEW 1: OVERVIEW -->
+
+            <!-- ===================================================================== -->
+            <!-- VIEW 1: INTERACTIVE DASHBOARD OVERVIEW -->
+            <!-- ===================================================================== -->
             <section id="view-overview" class="view-section space-y-6">
-                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-800 text-white p-5 sm:p-6 shadow-lg print-break-inside">
+
+                <!-- School Hero Banner with Editable Logo -->
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-800 text-white p-5 sm:p-6 shadow-lg shadow-blue-900/15 print-break-inside">
+                    <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+                    <div class="absolute right-20 -bottom-12 w-36 h-36 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
                     <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div class="flex items-center gap-4">
-                            <div onclick="openSettingsModal()" class="relative group cursor-pointer w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 border-2 border-white/30 flex items-center justify-center shrink-0 overflow-hidden shadow-md">
+                            <div onclick="openSettingsModal()" class="relative group cursor-pointer w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 backdrop-blur-sm border-2 border-white/30 flex items-center justify-center shrink-0 overflow-hidden shadow-md">
                                 <img id="hero-logo-img" src="" alt="โลโก้โรงเรียน" class="hidden w-full h-full object-contain bg-white p-1.5" onerror="this.classList.add('hidden'); document.getElementById('hero-logo-default').classList.remove('hidden');">
                                 <i id="hero-logo-default" class="fa-solid fa-school-flag text-amber-300 text-2xl sm:text-3xl"></i>
-                                <div class="assessor-hide absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-[10px] font-heading text-white"><i class="fa-solid fa-camera text-sm mb-0.5"></i><span>เปลี่ยนโลโก้</span></div>
+                                <div class="assessor-hide absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-[10px] font-heading text-white">
+                                    <i class="fa-solid fa-camera text-sm mb-0.5"></i>
+                                    <span>เปลี่ยนโลโก้</span>
+                                </div>
                             </div>
                             <div class="min-w-0">
                                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-[11px] font-heading font-medium mb-1">
-                                    <i class="fa-solid fa-sparkles"></i><span>จิตศึกษา พัฒนาความรู้ อยู่อย่างพอเพียง #BKJ School</span>
+                                    <i class="fa-solid fa-sparkles"></i>
+                                    <span>Smart School • ลดการใช้กระดาษ ตรวจสอบออนไลน์ได้ทุกที่</span>
                                 </div>
-                                <h2 class="font-heading font-bold text-lg sm:text-2xl text-white leading-tight truncate">ระบบประกันคุณภาพภายในสถานศึกษา</h2>
-                                <p class="text-xs sm:text-sm text-blue-100 mt-0.5 flex flex-wrap items-center gap-x-2">
-                                    <span id="hero-school-name" class="font-heading font-semibold text-amber-300">ชื่อโรงเรียน (กดเพื่อแก้ไข)</span>
-                                    <span class="opacity-50">&bull;</span><span id="hero-academic-year">ปีการศึกษา 2568 (สพฐ.)</span>
+                                <h2 class="font-heading font-bold text-lg sm:text-2xl text-white leading-tight truncate">
+                                    ระบบประกันคุณภาพภายในสถานศึกษา
+                                </h2>
+                                <p class="text-xs sm:text-sm text-blue-100 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                    <span id="hero-school-name" class="font-heading font-semibold text-amber-300">โรงเรียนประถมศึกษาตัวอย่าง</span>
+                                    <span class="opacity-50">&bull;</span>
+                                    <span id="hero-academic-year">ปีการศึกษา 2568 (สพฐ.)</span>
                                 </p>
                             </div>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
-                            <button onclick="openSettingsModal()" class="assessor-hide inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-heading text-xs font-medium transition"><i class="fa-solid fa-image"></i><span>แก้ไขโลโก้ / ข้อมูลโรงเรียน</span></button>
-                            <button onclick="switchLevel(currentLevel === 'basic' ? 'early' : 'basic')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-heading text-xs font-semibold shadow-sm transition"><i class="fa-solid fa-repeat"></i><span id="hero-switch-level-text">สลับไปดูระดับปฐมวัย</span></button>
+                            <button onclick="openSettingsModal()" class="assessor-hide inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-heading text-xs font-medium transition">
+                                <i class="fa-solid fa-image"></i>
+                                <span>แก้ไขโลโก้ / ข้อมูลโรงเรียน</span>
+                            </button>
+                            <button onclick="switchLevel(currentLevel === 'basic' ? 'early' : 'basic')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-heading text-xs font-semibold shadow-sm transition">
+                                <i class="fa-solid fa-repeat"></i>
+                                <span id="hero-switch-level-text">สลับไปดูระดับปฐมวัย</span>
+                            </button>
                         </div>
                     </div>
                 </div>
 
-                <div id="qa-overview-hub" class="grid grid-cols-1 lg:grid-cols-2 gap-5 print-break-inside"></div>
-
+                <!-- 4 Colorful Gradient KPI Cards (Matches Screenshot Layout) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                    <div onclick="switchTab('standards')" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-blue-500 to-blue-700 shadow-lg hover:-translate-y-0.5 transition print-break-inside">
-                        <div class="flex items-start justify-between"><div><p class="text-xs font-heading text-blue-100">มาตรฐานที่ 1</p><p id="kpi-std1-name" class="text-[11px] text-blue-100/90 mt-0.5 truncate max-w-[160px]">คุณภาพของผู้เรียน</p></div><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-user-graduate text-lg"></i></div></div>
-                        <div class="mt-3 flex items-baseline justify-between"><span id="kpi-std1-pct" class="font-heading text-3xl font-bold">0%</span><span id="kpi-std1-level" class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20">ดี</span></div>
-                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden"><div id="kpi-std1-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+                    <!-- Card 1: Standard 1 (Blue) -->
+                    <div onclick="switchTab('standards')" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-blue-500 to-blue-700 shadow-lg shadow-blue-500/20 hover:-translate-y-0.5 transition print-break-inside">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-heading text-blue-100 font-medium">มาตรฐานที่ 1</p>
+                                <p id="kpi-std1-name" class="text-[11px] text-blue-100/90 mt-0.5 truncate max-w-[160px]">คุณภาพของผู้เรียน</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user-graduate text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-baseline justify-between">
+                            <span id="kpi-std1-pct" class="font-heading text-3xl font-bold">0%</span>
+                            <span id="kpi-std1-level" class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">ดี</span>
+                        </div>
+                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden">
+                            <div id="kpi-std1-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
                         <p id="kpi-std1-sub" class="text-[11px] text-blue-100 mt-2">คะแนนเฉลี่ย 0.00 / 5.00</p>
                     </div>
-                    <div onclick="switchTab('standards')" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg hover:-translate-y-0.5 transition print-break-inside">
-                        <div class="flex items-start justify-between"><div><p class="text-xs font-heading text-emerald-100">มาตรฐานที่ 2</p><p id="kpi-std2-name" class="text-[11px] text-emerald-100/90 mt-0.5 truncate max-w-[160px]">การบริหารและการจัดการ</p></div><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-sitemap text-lg"></i></div></div>
-                        <div class="mt-3 flex items-baseline justify-between"><span id="kpi-std2-pct" class="font-heading text-3xl font-bold">0%</span><span id="kpi-std2-level" class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20">ดี</span></div>
-                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden"><div id="kpi-std2-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+
+                    <!-- Card 2: Standard 2 (Emerald/Green) -->
+                    <div onclick="switchTab('standards')" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 transition print-break-inside">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-heading text-emerald-100 font-medium">มาตรฐานที่ 2</p>
+                                <p id="kpi-std2-name" class="text-[11px] text-emerald-100/90 mt-0.5 truncate max-w-[160px]">การบริหารและการจัดการ</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-sitemap text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-baseline justify-between">
+                            <span id="kpi-std2-pct" class="font-heading text-3xl font-bold">0%</span>
+                            <span id="kpi-std2-level" class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">ดี</span>
+                        </div>
+                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden">
+                            <div id="kpi-std2-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
                         <p id="kpi-std2-sub" class="text-[11px] text-emerald-100 mt-2">คะแนนเฉลี่ย 0.00 / 5.00</p>
                     </div>
-                    <div onclick="switchTab('standards')" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-amber-500 to-orange-600 shadow-lg hover:-translate-y-0.5 transition print-break-inside">
-                        <div class="flex items-start justify-between"><div><p class="text-xs font-heading text-amber-100">มาตรฐานที่ 3</p><p id="kpi-std3-name" class="text-[11px] text-amber-100/90 mt-0.5 truncate max-w-[160px]">การจัดการเรียนการสอน</p></div><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-chalkboard-user text-lg"></i></div></div>
-                        <div class="mt-3 flex items-baseline justify-between"><span id="kpi-std3-pct" class="font-heading text-3xl font-bold">0%</span><span id="kpi-std3-level" class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20">ดี</span></div>
-                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden"><div id="kpi-std3-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+
+                    <!-- Card 3: Standard 3 (Amber/Orange) -->
+                    <div onclick="switchTab('standards')" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-amber-500 to-orange-600 shadow-lg shadow-amber-500/20 hover:-translate-y-0.5 transition print-break-inside">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-heading text-amber-100 font-medium">มาตรฐานที่ 3</p>
+                                <p id="kpi-std3-name" class="text-[11px] text-amber-100/90 mt-0.5 truncate max-w-[160px]">การจัดการเรียนการสอน</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-chalkboard-user text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-baseline justify-between">
+                            <span id="kpi-std3-pct" class="font-heading text-3xl font-bold">0%</span>
+                            <span id="kpi-std3-level" class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">ดี</span>
+                        </div>
+                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden">
+                            <div id="kpi-std3-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
                         <p id="kpi-std3-sub" class="text-[11px] text-amber-100 mt-2">คะแนนเฉลี่ย 0.00 / 5.00</p>
                     </div>
-                    <div onclick="openSettingsModal()" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-violet-600 to-purple-800 shadow-lg hover:-translate-y-0.5 transition print-break-inside">
-                        <div class="flex items-start justify-between"><div><p class="text-xs font-heading text-purple-100">ความพร้อมรวม สมศ.</p><p id="kpi-target-date-label" class="text-[11px] text-purple-200 mt-0.5">กำหนดประเมิน: -</p></div><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-award text-lg"></i></div></div>
-                        <div class="mt-3 flex items-baseline justify-between"><span id="kpi-overall-pct" class="font-heading text-3xl font-bold">0%</span><span class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20">อีก <strong id="kpi-countdown-days">--</strong> วัน</span></div>
-                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden"><div id="kpi-overall-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+
+                    <!-- Card 4: Overall Readiness & Countdown (Purple/Violet) -->
+                    <div onclick="openSettingsModal()" class="cursor-pointer rounded-2xl p-5 text-white bg-gradient-to-br from-violet-600 to-purple-800 shadow-lg shadow-purple-500/20 hover:-translate-y-0.5 transition print-break-inside">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-heading text-purple-100 font-medium">ความพร้อมรวม สมศ.</p>
+                                <p id="kpi-target-date-label" class="text-[11px] text-purple-200 mt-0.5">กำหนดประเมิน: -</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-award text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-baseline justify-between">
+                            <span id="kpi-overall-pct" class="font-heading text-3xl font-bold">0%</span>
+                            <span class="text-xs font-heading px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">
+                                อีก <strong id="kpi-countdown-days">--</strong> วัน
+                            </span>
+                        </div>
+                        <div class="w-full bg-black/20 h-1.5 rounded-full mt-3 overflow-hidden">
+                            <div id="kpi-overall-bar" class="bg-white h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
                         <p id="kpi-evidence-summary" class="text-[11px] text-purple-100 mt-2">หลักฐานคลาวด์ครบ 0 / 0 รายการ</p>
                     </div>
                 </div>
 
-                <div>
-                    <h3 class="font-heading font-semibold text-lg text-slate-800">ความคืบหน้าเอกสารรายตัวชี้วัด</h3>
-                    <p class="text-sm text-slate-500 mb-3">นับเมื่อมีหลักฐานสถานะ “อัปโหลดครบแล้ว” อย่างน้อย 1 รายการ</p>
-                    <div id="doc-progress" class="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start"></div>
-                </div>
-
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 print-break-inside"><div id="target-progress"></div></div>
-
+                <!-- 4-Panel Dashboard Analytics (Matches Poster: Bar, Trend Line, Doughnut, Evidence Media) -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs print-break-inside">
+                    <!-- Panel 1: Standards Comparison Chart (Bar / Radar) -->
+                    <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm print-break-inside">
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                            <div><h3 class="font-heading font-semibold text-base text-slate-800">ผลการประเมินรายมาตรฐาน</h3><p class="text-xs text-slate-500">เปรียบเทียบคะแนนปัจจุบันกับค่าเป้าหมาย (เต็ม 5.00)</p></div>
+                            <div>
+                                <h3 class="font-heading font-semibold text-base text-slate-800">ผลการประเมินรายมาตรฐาน</h3>
+                                <p class="text-xs text-slate-500">เปรียบเทียบคะแนนปัจจุบันกับค่าเป้าหมาย (เต็ม 5.00)</p>
+                            </div>
                             <div class="inline-flex bg-slate-100 p-1 rounded-xl no-print">
-                                <button id="btn-chart-bar" onclick="setChartType('bar')" class="px-2.5 py-1 rounded-lg text-xs font-heading font-medium bg-white text-blue-700 shadow-2xs transition"><i class="fa-solid fa-chart-column mr-1"></i>แท่ง</button>
-                                <button id="btn-chart-radar" onclick="setChartType('radar')" class="px-2.5 py-1 rounded-lg text-xs font-heading font-medium text-slate-500 hover:text-slate-700 transition"><i class="fa-solid fa-spider mr-1"></i>เรดาร์</button>
+                                <button id="btn-chart-bar" onclick="setChartType('bar')" class="px-2.5 py-1 rounded-lg text-xs font-heading font-medium bg-white text-blue-700 shadow-sm transition">
+                                    <i class="fa-solid fa-chart-column mr-1"></i>แท่ง
+                                </button>
+                                <button id="btn-chart-radar" onclick="setChartType('radar')" class="px-2.5 py-1 rounded-lg text-xs font-heading font-medium text-slate-500 hover:text-slate-700 transition">
+                                    <i class="fa-solid fa-spider mr-1"></i>เรดาร์
+                                </button>
                             </div>
                         </div>
-                        <div class="relative h-64 w-full"><canvas id="standardsChart"></canvas></div>
-                    </div>
-
-                    <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs print-break-inside">
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <div><h3 class="font-heading font-semibold text-base text-slate-800">แนวโน้มผลการประเมิน (3 ปีย้อนหลัง)</h3><p class="text-xs text-slate-500">พัฒนาการคะแนนเฉลี่ยรายมาตรฐาน ปีการศึกษา 2566 – 2568</p></div>
-                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-heading text-[11px] font-semibold">จากข้อมูลที่กรอก</span>
+                        <div class="relative h-64 w-full">
+                            <canvas id="standardsChart"></canvas>
                         </div>
-                        <div class="relative h-64 w-full"><canvas id="trendChart"></canvas></div>
-                        <details class="mt-3 assessor-hide no-print">
-                            <summary class="cursor-pointer text-xs font-heading text-blue-700">กรอกคะแนนเฉลี่ยปีก่อน (1–5)</summary>
-                            <div id="history-inputs" class="mt-2 space-y-2"></div>
-                        </details>
                     </div>
 
-                    <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between print-break-inside">
-                        <div class="mb-3"><h3 class="font-heading font-semibold text-base text-slate-800">สรุปผลการประเมินรายมาตรฐาน</h3><p class="text-xs text-slate-500">สัดส่วนคะแนนคุณภาพทั้ง 3 มาตรฐาน</p></div>
-                        <div class="relative h-52 w-full flex items-center justify-center my-1"><canvas id="summaryDoughnutChart"></canvas></div>
-                        <div id="summary-doughnut-legend" class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100"></div>
-                    </div>
-
-                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between print-break-inside">
+                    <!-- Panel 2: 3-Year Evaluation Trend (Line Chart) -->
+                    <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm print-break-inside">
                         <div class="flex items-center justify-between gap-2 mb-4">
-                            <div><h3 class="font-heading font-semibold text-base text-slate-800">หลักฐานประกอบตัวชี้วัด (บนระบบคลาวด์)</h3><p class="text-xs text-slate-500">คลิกที่ประเภทสื่อเพื่อเข้าดูและตรวจสอบหลักฐานได้ทันที</p></div>
-                            <button onclick="switchTab('evidence')" class="text-xs font-heading font-semibold text-blue-600 hover:underline no-print">ดูคลังทั้งหมด &rarr;</button>
+                            <div>
+                                <h3 class="font-heading font-semibold text-base text-slate-800">แนวโน้มผลการประเมิน (3 ปีย้อนหลัง)</h3>
+                                <p class="text-xs text-slate-500">พัฒนาการคะแนนเฉลี่ยรายมาตรฐาน ปีการศึกษา 2566 – 2568</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-heading text-[11px] font-semibold">
+                                <i class="fa-solid fa-arrow-trend-up mr-1"></i>อัปเดตเรียลไทม์
+                            </span>
                         </div>
-                        <div id="evidence-media-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1"></div>
+                        <div class="relative h-64 w-full">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Summary Evaluation Doughnut -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between print-break-inside">
+                        <div class="mb-3">
+                            <h3 class="font-heading font-semibold text-base text-slate-800">สรุปผลการประเมินรายมาตรฐาน</h3>
+                            <p class="text-xs text-slate-500">สัดส่วนคะแนนคุณภาพทั้ง 3 มาตรฐาน</p>
+                        </div>
+                        <div class="relative h-52 w-full flex items-center justify-center my-1">
+                            <canvas id="summaryDoughnutChart"></canvas>
+                        </div>
+                        <div id="summary-doughnut-legend" class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Panel 4: Indicator Evidence Summary (PDF, Image, Video, Online) -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between print-break-inside">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="font-heading font-semibold text-base text-slate-800">หลักฐานประกอบตัวชี้วัด (บนระบบคลาวด์)</h3>
+                                <p class="text-xs text-slate-500">คลิกที่ประเภทสื่อเพื่อเข้าดูและตรวจสอบหลักฐานได้ทันที</p>
+                            </div>
+                            <button onclick="switchTab('evidence')" class="text-xs font-heading font-semibold text-blue-600 hover:underline no-print">
+                                ดูคลังทั้งหมด &rarr;
+                            </button>
+                        </div>
+                        <div id="evidence-media-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+                            <!-- Rendered via JS -->
+                        </div>
                     </div>
                 </div>
 
-                <div class="admin-only bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs print-break-inside">
+                <!-- 5-Step Workflow Summary (Matches Poster: ขั้นตอนการใช้งาน โดยสรุป) -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm print-break-inside">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                                <i class="fa-solid fa-route text-sm"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-heading font-semibold text-base text-slate-800">ขั้นตอนการใช้งานระบบ (โดยสรุป)</h3>
+                                <p class="text-xs text-slate-500">คลิกแต่ละขั้นตอนเพื่อเข้าสู่เมนูการทำงานที่เกี่ยวข้อง</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <button onclick="toggleAssessorMode()" class="group text-left p-3.5 rounded-2xl border border-slate-200 hover:border-purple-400 hover:bg-purple-50/40 transition">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-right-to-bracket"></i>
+                                </span>
+                                <span class="text-[11px] font-heading font-bold text-slate-300">01</span>
+                            </div>
+                            <p class="font-heading font-semibold text-xs sm:text-sm text-slate-800">เลือกบทบาท</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">ผู้ประเมิน / ผู้รับการประเมิน</p>
+                        </button>
+                        <button onclick="switchTab('standards')" class="group text-left p-3.5 rounded-2xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 transition">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </span>
+                                <span class="text-[11px] font-heading font-bold text-slate-300">02</span>
+                            </div>
+                            <p class="font-heading font-semibold text-xs sm:text-sm text-slate-800">บันทึกข้อมูล</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">ตามมาตรฐาน & ตัวชี้วัด</p>
+                        </button>
+                        <button onclick="switchTab('evidence')" class="group text-left p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </span>
+                                <span class="text-[11px] font-heading font-bold text-slate-300">03</span>
+                            </div>
+                            <p class="font-heading font-semibold text-xs sm:text-sm text-slate-800">แนบหลักฐาน</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">ไฟล์ PDF / รูปภาพ / วิดีโอ</p>
+                        </button>
+                        <button onclick="switchTab('evidence')" class="group text-left p-3.5 rounded-2xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/40 transition">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                                </span>
+                                <span class="text-[11px] font-heading font-bold text-slate-300">04</span>
+                            </div>
+                            <p class="font-heading font-semibold text-xs sm:text-sm text-slate-800">ตรวจสอบ/ประเมิน</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">ตรวจหลักฐานแบบออนไลน์</p>
+                        </button>
+                        <button onclick="switchTab('actionplan')" class="group text-left p-3.5 rounded-2xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition col-span-2 sm:col-span-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </span>
+                                <span class="text-[11px] font-heading font-bold text-slate-300">05</span>
+                            </div>
+                            <p class="font-heading font-semibold text-xs sm:text-sm text-slate-800">รายงานผล SAR</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">สรุปผลและวางแผนพัฒนา</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cloud Folder Structure (Inspired by Google Drive Explorer in Screenshot) -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm print-break-inside">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i class="fa-brands fa-google-drive text-2xl"></i></div>
-                            <div><h3 class="font-heading font-semibold text-base sm:text-lg text-slate-800">โครงสร้างแฟ้มจัดเก็บงานบนระบบคลาวด์ (Google Drive)</h3><p class="text-xs text-slate-500">เฉพาะผู้ดูแลระบบ (Admin)</p></div>
+                            <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-google-drive text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-semibold text-base sm:text-lg text-slate-800">โครงสร้างแฟ้มจัดเก็บงานบนระบบคลาวด์ (Google Drive)</h3>
+                                <p class="text-xs text-slate-500">ลดการใช้กระดาษ เก็บงานเข้าแฟ้มตามมาตรฐาน ตัวชี้วัด และเปิดตรวจออนไลน์ได้ทันที</p>
+                            </div>
                         </div>
-                        <a href="https://drive.google.com/drive/folders/1YZQhG1bqty6zYjqYRLtK2lWR2BIiW6Yo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-heading text-xs sm:text-sm font-medium transition shrink-0 no-print">
-                            <i class="fa-solid fa-folder-open text-amber-300"></i><span>เปิดโฟลเดอร์หลัก</span>
+                        <a href="https://drive.google.com/drive/folders/1V88p1XlpDFURrGkTRiOSVk3IbfaSKBml" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-heading text-xs sm:text-sm font-medium transition shrink-0 no-print">
+                            <i class="fa-solid fa-folder-open text-amber-300"></i>
+                            <span>เปิดโฟลเดอร์หลัก (sar ประถม 68)</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-80"></i>
                         </a>
                     </div>
+
+                    <!-- Drive-style Folder List -->
                     <div class="border border-slate-200 rounded-xl overflow-hidden">
                         <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 grid grid-cols-12 text-xs font-heading font-semibold text-slate-500">
-                            <div class="col-span-7 sm:col-span-6">ชื่อโฟลเดอร์</div><div class="col-span-3 hidden sm:block">ความคืบหน้า</div><div class="col-span-5 sm:col-span-3 text-right">การเข้าถึง</div>
+                            <div class="col-span-7 sm:col-span-6">ชื่อโฟลเดอร์ (My Drive &gt; sar ประถม 68)</div>
+                            <div class="col-span-3 hidden sm:block">ความคืบหน้าหลักฐาน</div>
+                            <div class="col-span-5 sm:col-span-3 text-right">การเข้าถึง</div>
                         </div>
-                        <div id="cloud-folder-list" class="divide-y divide-slate-100 text-sm"></div>
+                        <div id="cloud-folder-list" class="divide-y divide-slate-100 text-sm">
+                            <!-- Rendered via JS -->
+                        </div>
                     </div>
                 </div>
 
+                <!-- Footer Quote Banner (Matches Poster Bottom Quote) -->
                 <div class="rounded-2xl bg-gradient-to-r from-slate-800 via-blue-950 to-slate-900 text-white p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
                     <div class="flex items-center gap-3">
                         <i class="fa-solid fa-quote-left text-amber-400 text-2xl opacity-80 hidden sm:block"></i>
-                        <p class="font-heading text-sm sm:text-base font-medium text-blue-50">“จิตศึกษา พัฒนาความรู้ อยู่อย่างพอเพียง”</p>
+                        <p class="font-heading text-sm sm:text-base font-medium text-blue-50">
+                            “คุณภาพไม่ได้เกิดขึ้นแค่ในวันประเมิน แต่เกิดจากการพัฒนาต่อเนื่องในทุกวัน”
+                        </p>
                     </div>
-                    <span class="text-xs font-heading text-amber-300 bg-white/10 px-3 py-1 rounded-full shrink-0">#BKJ School</span>
+                    <span class="text-xs font-heading text-amber-300 bg-white/10 px-3 py-1 rounded-full shrink-0">
+                        #SmartSchool #ระบบประกันคุณภาพ
+                    </span>
                 </div>
             </section>
 
-            <!-- VIEW 2: STANDARDS -->
-            <section id="view-standards" class="view-section hidden space-y-5">
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+            <!-- ===================================================================== -->
+            <!-- VIEW 2: STANDARDS & INDICATORS -->
+            <!-- ===================================================================== -->
+            <section id="view-standards" class="view-section hidden space-y-6">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <h3 id="standards-view-heading" class="font-heading font-semibold text-lg text-slate-800">มาตรฐานและตัวชี้วัด</h3>
-                        <p class="text-sm text-slate-500">กดตัวเลข 1–5 เพื่อบันทึกผลประเมินและเป้าหมาย</p>
+                        <h3 id="standards-view-heading" class="font-heading font-semibold text-lg text-slate-800">มาตรฐานและตัวชี้วัด สมศ.</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ปรับระดับคุณภาพปัจจุบันและค่าเป้าหมาย (1–5) เพื่ออัปเดตกราฟและสรุปความพร้อมแบบเรียลไทม์</p>
                     </div>
-                    <div class="text-right"><p class="text-xs text-slate-500">คะแนนเฉลี่ยรวม</p><p class="font-heading text-2xl font-bold text-blue-700"><span id="standards-total-avg">0.00</span> / 5</p></div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div class="px-4 py-2.5 rounded-2xl bg-blue-50 border border-blue-100 text-right">
+                            <span class="block text-[11px] font-heading text-blue-600">คะแนนเฉลี่ยรวมทุกมาตรฐาน</span>
+                            <span class="font-heading text-xl font-bold text-blue-800"><span id="standards-total-avg">0.00</span> <span class="text-xs font-normal text-blue-500">/ 5.00</span></span>
+                        </div>
+                    </div>
                 </div>
-                <div id="standards-container" class="space-y-5"></div>
+
+                <div id="standards-container" class="space-y-5">
+                    <!-- Rendered via JS -->
+                </div>
             </section>
 
-            <!-- VIEW 3: EVIDENCE -->
+            <!-- ===================================================================== -->
+            <!-- VIEW 3: CLOUD EVIDENCE REPOSITORY (PDF / IMAGE / VIDEO) -->
+            <!-- ===================================================================== -->
             <section id="view-evidence" class="view-section hidden space-y-5">
+                <!-- Media Filter Quick Pills -->
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 no-print">
-                    <button onclick="setMediaFilter('all')" id="pill-media-all" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white"><div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div><div><p class="font-heading text-xs font-semibold">ทั้งหมด</p><p id="count-media-all" class="text-xs text-slate-400">0 รายการ</p></div></button>
-                    <button onclick="setMediaFilter('pdf')" id="pill-media-pdf" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white"><div class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-file-pdf"></i></div><div><p class="font-heading text-xs font-semibold">ไฟล์ PDF</p><p id="count-media-pdf" class="text-xs text-slate-400">0 รายการ</p></div></button>
-                    <button onclick="setMediaFilter('image')" id="pill-media-image" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white"><div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center"><i class="fa-solid fa-images"></i></div><div><p class="font-heading text-xs font-semibold">รูปภาพกิจกรรม</p><p id="count-media-image" class="text-xs text-slate-400">0 รายการ</p></div></button>
-                    <button onclick="setMediaFilter('video')" id="pill-media-video" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white"><div class="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-video"></i></div><div><p class="font-heading text-xs font-semibold">คลิปวิดีโอ</p><p id="count-media-video" class="text-xs text-slate-400">0 รายการ</p></div></button>
-                    <button onclick="setMediaFilter('doc')" id="pill-media-doc" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white col-span-2 sm:col-span-1"><div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-file-lines"></i></div><div><p class="font-heading text-xs font-semibold">เอกสาร / อื่นๆ</p><p id="count-media-doc" class="text-xs text-slate-400">0 รายการ</p></div></button>
+                    <button onclick="setMediaFilter('all')" id="pill-media-all" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white">
+                        <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div>
+                        <div>
+                            <p class="font-heading text-xs font-semibold text-slate-700">ทั้งหมด</p>
+                            <p id="count-media-all" class="text-xs text-slate-400">0 รายการ</p>
+                        </div>
+                    </button>
+                    <button onclick="setMediaFilter('pdf')" id="pill-media-pdf" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white">
+                        <div class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-file-pdf"></i></div>
+                        <div>
+                            <p class="font-heading text-xs font-semibold text-slate-700">ไฟล์ PDF</p>
+                            <p id="count-media-pdf" class="text-xs text-slate-400">0 รายการ</p>
+                        </div>
+                    </button>
+                    <button onclick="setMediaFilter('image')" id="pill-media-image" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white">
+                        <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center"><i class="fa-solid fa-images"></i></div>
+                        <div>
+                            <p class="font-heading text-xs font-semibold text-slate-700">รูปภาพกิจกรรม</p>
+                            <p id="count-media-image" class="text-xs text-slate-400">0 รายการ</p>
+                        </div>
+                    </button>
+                    <button onclick="setMediaFilter('video')" id="pill-media-video" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white">
+                        <div class="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-video"></i></div>
+                        <div>
+                            <p class="font-heading text-xs font-semibold text-slate-700">คลิปวิดีโอ</p>
+                            <p id="count-media-video" class="text-xs text-slate-400">0 รายการ</p>
+                        </div>
+                    </button>
+                    <button onclick="setMediaFilter('doc')" id="pill-media-doc" class="media-pill p-3 rounded-xl border text-left transition flex items-center gap-3 bg-white col-span-2 sm:col-span-1">
+                        <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-file-lines"></i></div>
+                        <div>
+                            <p class="font-heading text-xs font-semibold text-slate-700">เอกสาร / อื่นๆ</p>
+                            <p id="count-media-doc" class="text-xs text-slate-400">0 รายการ</p>
+                        </div>
+                    </button>
                 </div>
 
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+                <!-- Search & Filters Bar -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div class="relative flex-1 max-w-md">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                            <input type="text" id="evidence-search" oninput="renderEvidenceTable()" placeholder="ค้นหาชื่อหลักฐาน, ตัวชี้วัด, ผู้รับผิดชอบ..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+                            <input type="text" id="evidence-search" oninput="renderEvidenceTable()" placeholder="ค้นหาชื่อหลักฐาน, ตัวชี้วัด, ผู้รับผิดชอบ..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <select id="filter-standard" onchange="renderEvidenceTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option value="all">ทุกมาตรฐาน</option><option value="1">มาตรฐานที่ 1</option><option value="2">มาตรฐานที่ 2</option><option value="3">มาตรฐานที่ 3</option></select>
-                            <select id="filter-status" onchange="renderEvidenceTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option value="all">ทุกสถานะ</option><option value="not_started">รออัปโหลด</option><option value="in_progress">กำลังจัดทำ</option><option value="completed">อัปโหลดครบแล้ว</option></select>
-                            <button onclick="openEvidenceModal()" class="assessor-hide inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading text-sm font-medium transition"><i class="fa-solid fa-cloud-arrow-up"></i><span>เพิ่มหลักฐานใหม่</span></button>
+                            <select id="filter-standard" onchange="renderEvidenceTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                                <option value="all">ทุกมาตรฐาน</option>
+                                <option value="1">มาตรฐานที่ 1</option>
+                                <option value="2">มาตรฐานที่ 2</option>
+                                <option value="3">มาตรฐานที่ 3</option>
+                            </select>
+                            <select id="filter-status" onchange="renderEvidenceTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                                <option value="all">ทุกสถานะ</option>
+                                <option value="not_started">รออัปโหลด</option>
+                                <option value="in_progress">กำลังจัดทำ</option>
+                                <option value="completed">อัปโหลดครบแล้ว</option>
+                            </select>
+                            <button onclick="openEvidenceModal()" class="assessor-hide inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading text-sm font-medium shadow-sm shadow-emerald-500/20 transition">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>เพิ่มหลักฐานใหม่</span>
+                            </button>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <!-- Evidence Table -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-heading text-xs uppercase">
-                                    <th class="py-3.5 px-4">ชื่อหลักฐาน</th><th class="py-3.5 px-4 w-28">ประเภทสื่อ</th><th class="py-3.5 px-4 w-32">มฐ. / ตัวชี้วัด</th><th class="py-3.5 px-4 w-36">ผู้รับผิดชอบ</th><th class="py-3.5 px-4 w-40">สถานะ</th><th class="py-3.5 px-4 w-32 text-center no-print">เปิดดูคลาวด์</th><th class="py-3.5 px-4 w-24 text-right no-print assessor-hide">จัดการ</th>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-heading text-xs uppercase tracking-wider">
+                                    <th class="py-3.5 px-4">ชื่อหลักฐาน / ร่องรอยการดำเนินงาน</th>
+                                    <th class="py-3.5 px-4 w-28">ประเภทสื่อ</th>
+                                    <th class="py-3.5 px-4 w-32">มฐ. / ตัวชี้วัด</th>
+                                    <th class="py-3.5 px-4 w-36">ผู้รับผิดชอบ</th>
+                                    <th class="py-3.5 px-4 w-40">สถานะ</th>
+                                    <th class="py-3.5 px-4 w-32 text-center no-print">เปิดดูคลาวด์</th>
+                                    <th class="py-3.5 px-4 w-24 text-right no-print assessor-hide">จัดการ</th>
                                 </tr>
                             </thead>
-                            <tbody id="evidence-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                            <tbody id="evidence-table-body" class="divide-y divide-slate-100 text-sm">
+                                <!-- Rendered via JS -->
+                            </tbody>
                         </table>
                     </div>
-                    <div id="evidence-empty-state" class="hidden py-12 text-center text-slate-400"><i class="fa-solid fa-folder-open text-4xl mb-3 text-slate-300"></i><p class="font-heading text-sm">ไม่พบรายการหลักฐาน</p></div>
+                    <div id="evidence-empty-state" class="hidden py-12 text-center text-slate-400">
+                        <i class="fa-solid fa-folder-open text-4xl mb-3 text-slate-300"></i>
+                        <p class="font-heading text-sm">ไม่พบรายการหลักฐานที่ตรงกับเงื่อนไข</p>
+                    </div>
                 </div>
             </section>
 
-            <!-- VIEW 4: SAR & ACTION PLAN -->
+            <!-- ===================================================================== -->
+            <!-- VIEW 4: SAR & ONESQA ACTION PLAN -->
+            <!-- ===================================================================== -->
             <section id="view-actionplan" class="view-section hidden space-y-6">
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div><h3 class="font-heading font-semibold text-lg text-slate-800">รายงานการประเมินตนเองของสถานศึกษา (SAR)</h3><p class="text-xs sm:text-sm text-slate-500">แบ่งข้อมูลตามระดับปฐมวัยและประถมศึกษา</p></div>
-                        <div class="inline-flex bg-slate-100 p-1 rounded-xl gap-1 shrink-0 no-print">
-                            <button id="sar-tab-early" onclick="setSarViewFilter('early')" class="px-3 py-1.5 rounded-lg font-heading text-xs font-semibold transition">ปฐมวัย</button>
-                            <button id="sar-tab-basic" onclick="setSarViewFilter('basic')" class="px-3 py-1.5 rounded-lg font-heading text-xs font-semibold transition">ประถมศึกษา</button>
-                            <button id="sar-tab-both" onclick="setSarViewFilter('both')" class="px-3 py-1.5 rounded-lg font-heading text-xs font-semibold transition">ทั้ง 2 ระดับ</button>
+                <!-- Action Plan Header & Progress -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div>
+                            <h3 class="font-heading font-semibold text-lg text-slate-800">แผนปฏิบัติการจัดทำ SAR และเตรียมรับการประเมิน สมศ.</h3>
+                            <p class="text-xs sm:text-sm text-slate-500">ติดตามขั้นตอนการดำเนินงานตั้งแต่แต่งตั้งคณะกรรมการ รวบรวมหลักฐานคลาวด์ จนถึงวันตรวจเยี่ยม</p>
                         </div>
+                        <button onclick="openActionModal()" class="assessor-hide inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading text-sm font-medium shadow-sm transition shrink-0 no-print">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>เพิ่มขั้นตอนใหม่</span>
+                        </button>
                     </div>
-                    <div id="sar-levels-container" class="space-y-6"></div>
+                    <div class="flex items-center justify-between text-sm mb-1.5">
+                        <span class="font-heading font-medium text-slate-700">ความคืบหน้าแผนปฏิบัติการ</span>
+                        <span id="actionplan-percent-text" class="font-heading font-bold text-emerald-600">0% (0/0 ขั้นตอน)</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                        <div id="actionplan-progress-bar" class="bg-gradient-to-r from-blue-600 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-                        <div><h3 class="font-heading font-semibold text-lg text-slate-800">แผนปฏิบัติการจัดทำ SAR และเตรียมรับการประเมิน สมศ.</h3></div>
-                        <button onclick="openActionModal()" class="assessor-hide inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading text-sm font-medium no-print"><i class="fa-solid fa-plus"></i><span>เพิ่มขั้นตอนใหม่</span></button>
-                    </div>
-                    <div class="flex items-center justify-between text-sm mb-1.5"><span class="font-heading font-medium text-slate-700">ความคืบหน้าแผนปฏิบัติการ</span><span id="actionplan-percent-text" class="font-heading font-bold text-emerald-600">0%</span></div>
-                    <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden"><div id="actionplan-progress-bar" class="bg-gradient-to-r from-blue-600 to-emerald-500 h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+                <!-- Timeline Steps List -->
+                <div id="actionplan-list" class="space-y-3.5">
+                    <!-- Rendered via JS -->
                 </div>
-                <div id="actionplan-list" class="space-y-3.5"></div>
             </section>
+
         </main>
     </div>
 
+    <!-- ===================================================================== -->
     <!-- MODALS -->
-    <div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+    <!-- ===================================================================== -->
+
+    <!-- 1. Settings Modal -->
+    <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-heading font-semibold text-lg text-slate-800">เข้าสู่ระบบจัดการข้อมูล</h3>
-                <button onclick="closeModal('modal-login')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <h3 class="font-heading font-semibold text-lg text-slate-800">ตั้งค่าโลโก้ & ข้อมูลสถานศึกษา</h3>
+                <button onclick="closeModal('modal-settings')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <p class="text-xs text-slate-500 mb-4 leading-relaxed">&bull; <strong>ผู้แก้ไข (Editor):</strong> แก้ไขคะแนน แนบหลักฐาน และสรุป SAR<br>&bull; <strong>ผู้ดูแลระบบ (Admin):</strong> แก้ไขได้ทั้งหมด + เชื่อม Drive/Sheets + สำรอง/กู้คืนข้อมูล</p>
-            <form id="form-login" onsubmit="submitLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">รหัสผ่าน</label>
-                    <input type="password" id="login-password-input" required placeholder="กรอกรหัสผ่าน..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-                    <p id="login-error-msg" class="hidden text-xs text-rose-600 mt-1.5 font-medium"></p>
+            <form id="form-settings" onsubmit="saveSettings(event)" class="space-y-4">
+                <!-- School Logo Upload / URL Section -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-2.5">โลโก้ / ตราสัญลักษณ์โรงเรียน</label>
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                            <img id="preview-logo-img" src="" alt="ตัวอย่างโลโก้" class="hidden w-full h-full object-contain p-1">
+                            <i id="preview-logo-default" class="fa-solid fa-graduation-cap text-slate-400 text-2xl"></i>
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label for="input-logo-file" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading text-xs font-medium transition">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span>อัปโหลดรูปโลโก้</span>
+                                </label>
+                                <input type="file" id="input-logo-file" accept="image/*" onchange="handleLogoFileUpload(event)" class="hidden">
+                                <button type="button" onclick="clearLogoPreview()" class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-rose-100 text-slate-600 hover:text-rose-600 font-heading text-xs transition">
+                                    <i class="fa-solid fa-rotate-left mr-1"></i>ค่าเริ่มต้น
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-400">รองรับ PNG, JPG, SVG (ระบบย่อขนาดอัตโนมัติ)</p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <input type="url" id="input-logo-url" oninput="handleLogoUrlInput()" placeholder="หรือวางลิงก์รูปภาพโลโก้ (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                    </div>
                 </div>
-                <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeModal('modal-login')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600 hover:bg-slate-100">ยกเลิก</button>
-                    <button type="submit" id="btn-login-submit" class="px-5 py-2 rounded-xl text-sm font-heading font-medium bg-blue-600 hover:bg-blue-700 text-white">ยืนยันเข้าสู่ระบบ</button>
+
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">ชื่อสถานศึกษา</label>
+                    <input type="text" id="input-school-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">ปีการศึกษา / สังกัด</label>
+                    <input type="text" id="input-academic-year" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">กำหนดวันประเมินคุณภาพภายนอก (สมศ.)</label>
+                    <input type="date" id="input-target-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-settings')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600 hover:bg-slate-100">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading font-medium bg-blue-600 hover:bg-blue-700 text-white">บันทึกข้อมูล</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between mb-4"><h3 class="font-heading font-semibold text-lg">ตั้งค่าโลโก้ & ข้อมูลสถานศึกษา</h3><button onclick="closeModal('modal-settings')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button></div>
-            <form id="form-settings" onsubmit="saveSettings(event)" class="space-y-4">
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                    <label class="block text-sm font-heading font-medium text-slate-700 mb-2">โลโก้โรงเรียน</label>
-                    <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 rounded-2xl bg-white border flex items-center justify-center overflow-hidden shrink-0"><img id="preview-logo-img" src="" class="hidden w-full h-full object-contain p-1"><i id="preview-logo-default" class="fa-solid fa-graduation-cap text-slate-400 text-2xl"></i></div>
-                        <div class="flex-1 space-y-2">
-                            <div class="flex flex-wrap gap-2">
-                                <label for="input-logo-file" class="cursor-pointer px-3 py-1.5 rounded-xl bg-blue-600 text-white font-heading text-xs">อัปโหลดรูป</label>
-                                <input type="file" id="input-logo-file" accept="image/*" onchange="handleLogoFileUpload(event)" class="hidden">
-                                <button type="button" onclick="clearLogoPreview()" class="px-2.5 py-1.5 rounded-xl bg-slate-200 text-xs font-heading">ค่าเริ่มต้น</button>
+    <!-- 2. Add/Edit Evidence Modal -->
+    <div id="modal-evidence" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-evidence-title" class="font-heading font-semibold text-lg text-slate-800">เพิ่มหลักฐานในระบบคลาวด์</h3>
+                <button onclick="closeModal('modal-evidence')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-evidence" onsubmit="saveEvidence(event)" class="space-y-4">
+                <input type="hidden" id="ev-id">
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">ชื่อหลักฐาน / เอกสาร *</label>
+                    <input type="text" id="ev-title" required placeholder="เช่น รายงานผลสัมฤทธิ์ทางการเรียน O-NET / คลิปการสอน Active Learning" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-sm font-heading font-medium text-slate-700 mb-1">มาตรฐาน</label>
+                        <select id="ev-standard" onchange="onEvidenceStandardChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                            <option value="1">มาตรฐานที่ 1</option>
+                            <option value="2">มาตรฐานที่ 2</option>
+                            <option value="3">มาตรฐานที่ 3</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-heading font-medium text-slate-700 mb-1">ตัวชี้วัด</label>
+                        <input type="text" id="ev-indicator" placeholder="เช่น 1.1" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-heading font-medium text-slate-700 mb-1">ประเภทสื่อ</label>
+                        <select id="ev-media" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                            <option value="pdf">ไฟล์ PDF</option>
+                            <option value="image">รูปภาพกิจกรรม</option>
+                            <option value="video">คลิปวิดีโอ</option>
+                            <option value="doc">เอกสาร / อื่นๆ</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-heading font-medium text-slate-700 mb-1">ผู้รับผิดชอบ *</label>
+                        <input type="text" id="ev-owner" required placeholder="เช่น ฝ่ายวิชาการ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-heading font-medium text-slate-700 mb-1">สถานะ</label>
+                        <select id="ev-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                            <option value="not_started">รออัปโหลด</option>
+                            <option value="in_progress">กำลังจัดทำ</option>
+                            <option value="completed">อัปโหลดครบแล้ว</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">ลิงก์ Google Drive / YouTube / คลาวด์ *</label>
+                    <input type="url" id="ev-drive-url" required placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                </div>
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">หมายเหตุเพิ่มเติม</label>
+                    <input type="text" id="ev-note" placeholder="รายละเอียดไฟล์ หรือตำแหน่งโฟลเดอร์" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-evidence')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600 hover:bg-slate-100">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading font-medium bg-emerald-600 hover:bg-emerald-700 text-white">บันทึกหลักฐาน</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Add Action Plan Step Modal -->
+    <div id="modal-action" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-heading font-semibold text-lg text-slate-800">เพิ่มขั้นตอนในแผนปฏิบัติการ</h3>
+                <button onclick="closeModal('modal-action')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-action" onsubmit="saveActionStep(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">ชื่อขั้นตอน *</label>
+                    <input type="text" id="act-title" required placeholder="เช่น ประชุมชี้แจงการจัดเก็บหลักฐานคลาวด์" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                </div>
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">ช่วงเวลา / กำหนดการ</label>
+                    <input type="text" id="act-period" required placeholder="เช่น มีนาคม 2569" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                </div>
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">ผู้รับผิดชอบ</label>
+                    <input type="text" id="act-owner" required placeholder="เช่น คณะกรรมการประกันคุณภาพ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+                </div>
+                <div>
+                    <label class="block text-sm font-heading font-medium text-slate-700 mb-1">รายละเอียดเพิ่มเติม</label>
+                    <textarea id="act-desc" rows="2" placeholder="ระบุรายละเอียดหรือผลลัพธ์ที่คาดหวัง..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-action')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600 hover:bg-slate-100">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading font-medium bg-blue-600 hover:bg-blue-700 text-white">เพิ่มขั้นตอน</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Custom Confirmation Modal -->
+    <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+            </div>
+            <h3 id="confirm-title" class="font-heading font-semibold text-lg text-slate-800 mb-2">ยืนยันการดำเนินการ</h3>
+            <p id="confirm-message" class="text-sm text-slate-500 mb-6">คุณต้องการดำเนินการนี้ใช่หรือไม่?</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeModal('modal-confirm')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600 bg-slate-100 hover:bg-slate-200">ยกเลิก</button>
+                <button id="confirm-ok-btn" class="px-5 py-2 rounded-xl text-sm font-heading font-medium bg-rose-600 hover:bg-rose-700 text-white">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 no-print"></div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'onesqa_smartschool_sar_v2';
+
+        // User's Google Drive Folders (sar ประถม 68)
+        const DRIVE_LINKS = {
+            main: 'https://drive.google.com/drive/folders/1V88p1XlpDFURrGkTRiOSVk3IbfaSKBml',
+            '1': 'https://drive.google.com/drive/folders/1LEqerSN4m4fJ2Iy0NFTfQsTEWERw0o8C',
+            '2': 'https://drive.google.com/drive/folders/195hdyDHIT41C-JRR4wbYjMkb9mSIWu4q',
+            '3': 'https://drive.google.com/drive/folders/1L6RsMeih1FIJT6Wo8-V8XMdLZEmSEWpJ'
+        };
+
+        const QUALITY_LEVELS = {
+            1: { label: 'กำลังพัฒนา', color: 'bg-rose-100 text-rose-700', bar: 'bg-rose-500' },
+            2: { label: 'ปานกลาง', color: 'bg-amber-100 text-amber-700', bar: 'bg-amber-500' },
+            3: { label: 'ดี', color: 'bg-sky-100 text-sky-700', bar: 'bg-sky-500' },
+            4: { label: 'ดีเลิศ', color: 'bg-blue-100 text-blue-700', bar: 'bg-blue-600' },
+            5: { label: 'ยอดเยี่ยม', color: 'bg-emerald-100 text-emerald-700', bar: 'bg-emerald-500' }
+        };
+
+        const STATUS_MAP = {
+            not_started: { label: 'รออัปโหลด', badge: 'bg-slate-100 text-slate-600 border-slate-200', next: 'in_progress' },
+            in_progress: { label: 'กำลังจัดทำ', badge: 'bg-amber-50 text-amber-700 border-amber-200', next: 'completed' },
+            completed: { label: 'อัปโหลดครบแล้ว', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', next: 'not_started' }
+        };
+
+        const MEDIA_MAP = {
+            pdf: { label: 'ไฟล์ PDF', icon: 'fa-file-pdf', badge: 'bg-rose-50 text-rose-700 border-rose-200', chartColor: '#f43f5e' },
+            image: { label: 'รูปภาพ', icon: 'fa-images', badge: 'bg-sky-50 text-sky-700 border-sky-200', chartColor: '#0ea5e9' },
+            video: { label: 'คลิปวิดีโอ', icon: 'fa-video', badge: 'bg-purple-50 text-purple-700 border-purple-200', chartColor: '#a855f7' },
+            doc: { label: 'เอกสาร/อื่นๆ', icon: 'fa-file-lines', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', chartColor: '#6366f1' }
+        };
+
+        function getDefaultData() {
+            const futureDate = new Date();
+            futureDate.setDate(futureDate.getDate() + 45);
+            const defaultDateStr = futureDate.toISOString().split('T')[0];
+
+            return {
+                settings: {
+                    schoolName: 'โรงเรียนประถมศึกษาตัวอย่าง',
+                    academicYear: 'ปีการศึกษา 2568 (สพฐ.)',
+                    targetDate: defaultDateStr,
+                    logoUrl: ''
+                },
+                levels: {
+                    basic: {
+                        name: 'ระดับการศึกษาขั้นพื้นฐาน',
+                        shortName: 'ประถมศึกษา',
+                        standards: [
+                            {
+                                id: 1,
+                                title: 'มาตรฐานที่ 1: คุณภาพของผู้เรียน',
+                                shortTitle: 'มฐ.1 คุณภาพผู้เรียน',
+                                driveUrl: DRIVE_LINKS['1'],
+                                items: [
+                                    { id: '1.1', name: '1.1 ผลสัมฤทธิ์ทางวิชาการของผู้เรียน (RT ป.1, NT ป.3, O-NET ป.6 และ 8 กลุ่มสาระ)', current: 4, target: 5 },
+                                    { id: '1.2', name: '1.2 คุณลักษณะที่พึงประสงค์ของผู้เรียน (คุณธรรม จริยธรรม ภูมิใจในท้องถิ่น สุขภาวะ)', current: 5, target: 5 }
+                                ]
+                            },
+                            {
+                                id: 2,
+                                title: 'มาตรฐานที่ 2: กระบวนการบริหารและการจัดการ',
+                                shortTitle: 'มฐ.2 การบริหารจัดการ',
+                                driveUrl: DRIVE_LINKS['2'],
+                                items: [
+                                    { id: '2.1', name: '2.1 มีเป้าหมาย วิสัยทัศน์ และพันธกิจที่สถานศึกษากำหนดชัดเจน', current: 5, target: 5 },
+                                    { id: '2.2', name: '2.2 มีระบบบริหารจัดการคุณภาพของสถานศึกษา (ระบบประกันคุณภาพภายใน PDCA)', current: 4, target: 5 },
+                                    { id: '2.3', name: '2.3 ดำเนินงานพัฒนาวิชาการและหลักสูตรสถานศึกษาที่เน้นคุณภาพผู้เรียนรอบด้าน', current: 4, target: 5 },
+                                    { id: '2.4', name: '2.4 พัฒนาครูและบุคลากรให้มีความเชี่ยวชาญทางวิชาชีพ (ID Plan / PLC)', current: 4, target: 5 },
+                                    { id: '2.5', name: '2.5 จัดสภาพแวดล้อมทางกายภาพ สังคม และเทคโนโลยีสารสนเทศที่เอื้อต่อการเรียนรู้', current: 4, target: 5 }
+                                ]
+                            },
+                            {
+                                id: 3,
+                                title: 'มาตรฐานที่ 3: กระบวนการจัดการเรียนการสอนที่เน้นผู้เรียนเป็นสำคัญ',
+                                shortTitle: 'มฐ.3 การจัดการเรียนการสอน',
+                                driveUrl: DRIVE_LINKS['3'],
+                                items: [
+                                    { id: '3.1', name: '3.1 จัดการเรียนรู้ผ่านกระบวนการคิดและปฏิบัติจริง (Active Learning)', current: 4, target: 5 },
+                                    { id: '3.2', name: '3.2 ใช้สื่อ เทคโนโลยีสารสนเทศ และแหล่งเรียนรู้ที่เอื้อต่อการเรียนรู้', current: 5, target: 5 },
+                                    { id: '3.3', name: '3.3 มีการบริหารจัดการชั้นเรียนเชิงบวกและดูแลช่วยเหลือนักเรียนเป็นรายบุคคล', current: 4, target: 5 },
+                                    { id: '3.4', name: '3.4 ตรวจสอบและประเมินผู้เรียนอย่างเป็นระบบ และนำผลมาพัฒนาซ่อมเสริมผู้เรียน', current: 4, target: 5 },
+                                    { id: '3.5', name: '3.5 มีการแลกเปลี่ยนเรียนรู้และให้ข้อมูลสะท้อนกลับผ่านชุมชนการเรียนรู้ (PLC)', current: 4, target: 5 }
+                                ]
+                            }
+                        ],
+                        evidence: [
+                            { id: 1, title: 'รายงานผลสอบ RT ป.1, NT ป.3 และ O-NET ป.6 ย้อนหลัง 3 ปี', standard: '1', indicator: '1.1', media: 'pdf', owner: 'ฝ่ายวิชาการ', status: 'completed', driveUrl: DRIVE_LINKS['1'], note: 'ไฟล์ PDF สรุปกราฟเปรียบเทียบระดับประเทศ' },
+                            { id: 2, title: 'ภาพกิจกรรมส่งเสริมคุณธรรม จริยธรรม และจิตอาสา ป.1–ป.6', standard: '1', indicator: '1.2', media: 'image', owner: 'ฝ่ายกิจการนักเรียน', status: 'completed', driveUrl: DRIVE_LINKS['1'], note: 'อัลบั้มภาพกิจกรรมตลอดปีการศึกษา 2568' },
+                            { id: 3, title: 'คลิปวิดีโอการอ่านคล่องเขียนคล่องและการนำเสนอโครงงานนักเรียน', standard: '1', indicator: '1.1', media: 'video', owner: 'กลุ่มสาระภาษาไทย', status: 'in_progress', driveUrl: DRIVE_LINKS['1'], note: 'กำลังตัดต่อคลิปความยาว 3 นาที' },
+                            { id: 4, title: 'แผนพัฒนาคุณภาพการศึกษา และแผนปฏิบัติการประจำปี 2568', standard: '2', indicator: '2.1', media: 'pdf', owner: 'ฝ่ายแผนงาน', status: 'completed', driveUrl: DRIVE_LINKS['2'], note: 'ผ่านความเห็นชอบคณะกรรมการสถานศึกษาแล้ว' },
+                            { id: 5, title: 'รายงานการประเมินตนเองของสถานศึกษา (SAR ประถม 68)', standard: '2', indicator: '2.2', media: 'pdf', owner: 'งานประกันคุณภาพ', status: 'in_progress', driveUrl: DRIVE_LINKS['2'], note: 'ร่างฉบับสมบูรณ์ รอลงนามและอัปโหลด' },
+                            { id: 6, title: 'ภาพสภาพแวดล้อม ห้องเรียนอัจฉริยะ และระบบความปลอดภัยในโรงเรียน', standard: '2', indicator: '2.5', media: 'image', owner: 'ฝ่ายอาคารสถานที่', status: 'completed', driveUrl: DRIVE_LINKS['2'], note: 'รวมภาพก่อน-หลังการปรับปรุงภูมิทัศน์' },
+                            { id: 7, title: 'แผนการจัดการเรียนรู้แบบ Active Learning ระดับชั้น ป.1–ป.6', standard: '3', indicator: '3.1', media: 'doc', owner: 'ครูประจำชั้น', status: 'completed', driveUrl: DRIVE_LINKS['3'], note: 'รวมแผนการสอนทุกกลุ่มสาระการเรียนรู้' },
+                            { id: 8, title: 'คลิปวิดีโอการจัดการเรียนรู้เชิงรุก (Active Learning) และสื่อดิจิทัล', standard: '3', indicator: '3.2', media: 'video', owner: 'งานสื่อและนวัตกรรม', status: 'completed', driveUrl: DRIVE_LINKS['3'], note: 'คลิปตัวอย่างการสอนของครูต้นแบบ' },
+                            { id: 9, title: 'บันทึกการนิเทศการสอนภายใน และรายงานวงจร PLC ประจำปี 2568', standard: '3', indicator: '3.5', media: 'pdf', owner: 'งานนิเทศภายใน', status: 'in_progress', driveUrl: DRIVE_LINKS['3'], note: 'รวบรวมบันทึกครบ 80% แล้ว' }
+                        ]
+                    },
+                    early: {
+                        name: 'ระดับปฐมวัย',
+                        shortName: 'ปฐมวัย',
+                        standards: [
+                            {
+                                id: 1,
+                                title: 'มาตรฐานที่ 1: คุณภาพของเด็ก',
+                                shortTitle: 'มฐ.1 คุณภาพของเด็ก',
+                                driveUrl: DRIVE_LINKS.main,
+                                items: [
+                                    { id: '1.1', name: '1.1 มีพัฒนาการด้านร่างกาย แข็งแรง มีสุขนิสัยที่ดี และดูแลความปลอดภัยของตนเองได้', current: 4, target: 5 },
+                                    { id: '1.2', name: '1.2 มีพัฒนาการด้านอารมณ์ จิตใจ ควบคุมและแสดงออกทางอารมณ์ได้', current: 4, target: 5 },
+                                    { id: '1.3', name: '1.3 มีพัฒนาการด้านสังคม ช่วยเหลือตนเอง และเป็นสมาชิกที่ดีของสังคม', current: 5, target: 5 },
+                                    { id: '1.4', name: '1.4 มีพัฒนาการด้านสติปัญญา สื่อสารได้ มีทักษะการคิดพื้นฐาน และแสวงหาความรู้ได้', current: 4, target: 5 }
+                                ]
+                            },
+                            {
+                                id: 2,
+                                title: 'มาตรฐานที่ 2: กระบวนการบริหารและการจัดการ',
+                                shortTitle: 'มฐ.2 การบริหารจัดการ',
+                                driveUrl: DRIVE_LINKS.main,
+                                items: [
+                                    { id: '2.1', name: '2.1 มีหลักสูตรครอบคลุมพัฒนาการทั้ง 4 ด้าน สอดคล้องกับบริบทของท้องถิ่น', current: 4, target: 5 },
+                                    { id: '2.2', name: '2.2 จัดครูให้เพียงพอกับชั้นเรียนและส่งเสริมให้ครูมีความเชี่ยวชาญด้านการจัดประสบการณ์', current: 4, target: 5 },
+                                    { id: '2.3', name: '2.3 จัดสภาพแวดล้อมและสื่อเพื่อการเรียนรู้ อย่างปลอดภัย และเพียงพอ', current: 5, target: 5 },
+                                    { id: '2.4', name: '2.4 ให้บริการสื่อเทคโนโลยีสารสนเทศและสื่อการเรียนรู้เพื่อสนับสนุนการจัดประสบการณ์', current: 4, target: 5 }
+                                ]
+                            },
+                            {
+                                id: 3,
+                                title: 'มาตรฐานที่ 3: การจัดประสบการณ์ที่เน้นเด็กเป็นสำคัญ',
+                                shortTitle: 'มฐ.3 การจัดประสบการณ์',
+                                driveUrl: DRIVE_LINKS.main,
+                                items: [
+                                    { id: '3.1', name: '3.1 จัดประสบการณ์ที่ส่งเสริมให้เด็กมีพัฒนาการทุกด้านอย่างสมดุลเต็มศักยภาพ', current: 4, target: 5 },
+                                    { id: '3.2', name: '3.2 สร้างโอกาสให้เด็กได้รับประสบการณ์ตรง เล่นและปฏิบัติอย่างมีความสุข', current: 5, target: 5 },
+                                    { id: '3.3', name: '3.3 จัดบรรยากาศที่เอื้อต่อการเรียนรู้ ใช้สื่อและเทคโนโลยีที่เหมาะสมกับวัย', current: 4, target: 5 },
+                                    { id: '3.4', name: '3.4 ประเมินพัฒนาการเด็กตามสภาพจริง และนำผลมาปรับปรุงการจัดประสบการณ์', current: 4, target: 5 }
+                                ]
+                            }
+                        ],
+                        evidence: [
+                            { id: 101, title: 'แบบประเมินพัฒนาการเด็กปฐมวัยทั้ง 4 ด้าน (อ.2–อ.3)', standard: '1', indicator: '1.1-1.4', media: 'pdf', owner: 'ครูปฐมวัย', status: 'completed', driveUrl: DRIVE_LINKS.main, note: 'สรุปผลพัฒนาการรายภาคเรียน' },
+                            { id: 102, title: 'ภาพกิจกรรมส่งเสริมสุขนิสัย การแปรงฟัน และการเล่นกลางแจ้ง', standard: '1', indicator: '1.1', media: 'image', owner: 'ครูปฐมวัย', status: 'completed', driveUrl: DRIVE_LINKS.main, note: 'ภาพกิจกรรมประจำวัน' },
+                            { id: 103, title: 'หลักสูตรสถานศึกษาระดับปฐมวัย และแผนการจัดประสบการณ์', standard: '2', indicator: '2.1', media: 'pdf', owner: 'หัวหน้าสายชั้นปฐมวัย', status: 'completed', driveUrl: DRIVE_LINKS.main, note: 'ฉบับปรับปรุงปีการศึกษา 2568' },
+                            { id: 104, title: 'คลิปวิดีโอกิจกรรมบ้านนักวิทยาศาสตร์น้อยและการเรียนรู้ผ่านการเล่น', standard: '3', indicator: '3.2', media: 'video', owner: 'ครูปฐมวัย', status: 'in_progress', driveUrl: DRIVE_LINKS.main, note: 'กำลังอัปโหลดลง Google Drive' }
+                        ]
+                    }
+                },
+                actionPlan: [
+                    { id: 1, title: 'แต่งตั้งคณะกรรมการประกันคุณภาพภายในและจัดทำ SAR 2568', period: 'กุมภาพันธ์ 2569', owner: 'ผู้อำนวยการ / งานประกันคุณภาพ', desc: 'ออกคำสั่งแบ่งหน้าที่ความรับผิดชอบทั้งระดับปฐมวัยและประถมศึกษา', completed: true },
+                    { id: 2, title: 'อัปโหลดหลักฐาน PDF, รูปภาพ, คลิปวิดีโอ ลงโฟลเดอร์ Google Drive', period: 'มีนาคม 2569', owner: 'ครูทุกคน / ทุกฝ่ายงาน', desc: 'จัดเก็บไฟล์ลงโฟลเดอร์ มฐ.1, มฐ.2, มฐ.3 ในระบบคลาวด์ให้ครบทุกตัวชี้วัด', completed: false },
+                    { id: 3, title: 'จัดทำและตรวจทานรายงาน SAR ปีการศึกษา 2568 ฉบับสมบูรณ์', period: 'ต้นเมษายน 2569', owner: 'คณะกรรมการจัดทำ SAR', desc: 'วิเคราะห์ผล RT/NT/O-NET พัฒนาการปฐมวัย จุดเด่น และจุดควรพัฒนา', completed: false },
+                    { id: 4, title: 'เสนอคณะกรรมการสถานศึกษาขั้นพื้นฐานพิจารณาให้ความเห็นชอบ', period: 'กลางเมษายน 2569', owner: 'ฝ่ายบริหาร', desc: 'ประชุมอนุมัติรายงาน SAR และส่งเข้าระบบ e-SAR ต้นสังกัด', completed: false },
+                    { id: 5, title: 'ทดสอบลิงก์คลาวด์และซักซ้อมนำเสนอแดชบอร์ดในโหมดผู้ประเมิน สมศ.', period: 'พฤษภาคม 2569', owner: 'คณะครูและบุคลากรทุกคน', desc: 'เปิดโหมดผู้ประเมิน สมศ. ตรวจสอบความพร้อมทุกมาตรฐานก่อนวันตรวจเยี่ยมจริง', completed: false }
+                ]
+            };
+        }
+
+        // Application State
+        let appData = loadData();
+        let currentLevel = 'basic'; // 'basic' | 'early'
+        let currentTab = 'overview';
+        let chartType = 'bar';
+        let mediaFilter = 'all';
+        let isAssessorMode = false;
+        let standardsChartInstance = null;
+        let trendChartInstance = null;
+        let summaryDoughnutChartInstance = null;
+        let pendingLogoData = '';
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.levels && parsed.levels.basic && parsed.levels.early) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.error('Error loading localStorage:', e);
+            }
+            return getDefaultData();
+        }
+
+        function saveData(msg = '') {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                if (msg) showToast(msg);
+            } catch (e) {
+                console.error('Error saving localStorage:', e);
+            }
+        }
+
+        function getActiveLevelData() {
+            return appData.levels[currentLevel];
+        }
+
+        // =====================================================================
+        // CALCULATIONS
+        // =====================================================================
+        function getStandardStats(std) {
+            const count = std.items.length;
+            const avgCurrent = count ? std.items.reduce((s, i) => s + Number(i.current), 0) / count : 0;
+            const avgTarget = count ? std.items.reduce((s, i) => s + Number(i.target), 0) / count : 0;
+            const percent = Number(((avgCurrent / 5) * 100).toFixed(1));
+            const levelKey = Math.min(5, Math.max(1, Math.round(avgCurrent)));
+            return {
+                avgCurrent: Number(avgCurrent.toFixed(2)),
+                avgTarget: Number(avgTarget.toFixed(2)),
+                percent,
+                level: QUALITY_LEVELS[levelKey]
+            };
+        }
+
+        function getOverallMetrics() {
+            const levelData = getActiveLevelData();
+            const stdStats = levelData.standards.map(s => getStandardStats(s));
+            const overallStdAvg = stdStats.reduce((a, b) => a + b.avgCurrent, 0) / stdStats.length;
+            const stdPercent = (overallStdAvg / 5) * 100;
+
+            const totalEv = levelData.evidence.length;
+            const completedEv = levelData.evidence.filter(e => e.status === 'completed').length;
+            const evPercent = totalEv ? (completedEv / totalEv) * 100 : 0;
+
+            const totalAct = appData.actionPlan.length;
+            const completedAct = appData.actionPlan.filter(a => a.completed).length;
+            const actPercent = totalAct ? (completedAct / totalAct) * 100 : 0;
+
+            const overallReadiness = Number(((stdPercent * 0.5) + (evPercent * 0.35) + (actPercent * 0.15)).toFixed(1));
+
+            return {
+                stdStats,
+                overallStdAvg: Number(overallStdAvg.toFixed(2)),
+                totalEv,
+                completedEv,
+                evPercent: Math.round(evPercent),
+                totalAct,
+                completedAct,
+                actPercent: Math.round(actPercent),
+                overallReadiness
+            };
+        }
+
+        // =====================================================================
+        // NAVIGATION, LEVEL SWITCHER & ASSESSOR MODE
+        // =====================================================================
+        const PAGE_META = {
+            overview: { title: 'หน้าหลัก (Dashboard)', subtitle: 'ภาพรวมผลการประเมินคุณภาพภายใน มาตรฐานและตัวชี้วัด สมศ.' },
+            standards: { title: 'มาตรฐานและตัวชี้วัด สมศ.', subtitle: 'ประเมินระดับคุณภาพรายตัวชี้วัด พร้อมเชื่อมโยงหลักฐานในระบบคลาวด์' },
+            evidence: { title: 'คลังหลักฐานระบบคลาวด์', subtitle: 'จัดเก็บและตรวจสอบไฟล์ PDF, รูปภาพกิจกรรม และคลิปวิดีโอ แยกตามมาตรฐาน' },
+            actionplan: { title: 'รายงาน SAR & แผนปฏิบัติการ', subtitle: 'ติดตามความคืบหน้าการจัดทำ SAR และขั้นตอนเตรียมรับการประเมิน สมศ.' }
+        };
+
+        function switchLevel(levelKey) {
+            currentLevel = levelKey;
+            mediaFilter = 'all';
+            renderAll();
+            showToast(`สลับเป็น "${appData.levels[levelKey].name}" แล้ว`);
+        }
+
+        function toggleAssessorMode() {
+            isAssessorMode = !isAssessorMode;
+            document.body.classList.toggle('assessor-mode', isAssessorMode);
+            document.getElementById('assessor-banner').classList.toggle('hidden', !isAssessorMode);
+            const btn = document.getElementById('btn-assessor-toggle');
+            if (isAssessorMode) {
+                btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 text-white font-heading text-xs font-semibold shadow-sm transition';
+                showToast('เปิดโหมดผู้ประเมิน สมศ. (อ่านอย่างเดียว)');
+            } else {
+                btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-heading text-xs font-semibold transition';
+                showToast('กลับสู่โหมดผู้ดูแลระบบ (แก้ไขข้อมูลได้)');
+            }
+            renderAll();
+        }
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-blue-900', 'shadow-md');
+                btn.classList.add('text-blue-100', 'hover:bg-white/10', 'hover:text-white');
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            activeBtn.classList.remove('text-blue-100', 'hover:bg-white/10', 'hover:text-white');
+            activeBtn.classList.add('bg-white', 'text-blue-900', 'shadow-md');
+
+            document.getElementById('page-title').textContent = PAGE_META[tabId].title;
+            document.getElementById('page-subtitle').textContent = PAGE_META[tabId].subtitle;
+
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            }
+
+            renderAll();
+        }
+
+        function toggleMobileSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.toggle('hidden');
+        }
+
+        function renderAll() {
+            renderHeaderAndLevelUI();
+            renderOverview();
+            renderStandards();
+            renderEvidenceTable();
+            renderActionPlan();
+        }
+
+        function renderHeaderAndLevelUI() {
+            const levelData = getActiveLevelData();
+            document.getElementById('sidebar-school-name').textContent = appData.settings.schoolName;
+            document.getElementById('sidebar-academic-year').textContent = appData.settings.academicYear;
+            document.getElementById('hero-school-name').textContent = appData.settings.schoolName;
+            document.getElementById('hero-academic-year').textContent = appData.settings.academicYear;
+            document.getElementById('hero-switch-level-text').textContent = currentLevel === 'basic' ? 'สลับไปดูระดับปฐมวัย' : 'สลับไปดูระดับขั้นพื้นฐาน';
+            document.getElementById('header-level-badge').textContent = levelData.name;
+            document.getElementById('standards-view-heading').textContent = `มาตรฐานและตัวชี้วัด สมศ. (${levelData.name})`;
+            document.getElementById('print-school-info').textContent = `${appData.settings.schoolName} | ${levelData.name} | ${appData.settings.academicYear} | พิมพ์เมื่อ: ${new Date().toLocaleDateString('th-TH')}`;
+
+            // Update School Logo across Sidebar, Hero Banner, and Print Header
+            applyLogoToUI(appData.settings.logoUrl || '');
+
+            const btnBasic = document.getElementById('level-btn-basic');
+            const btnEarly = document.getElementById('level-btn-early');
+            if (currentLevel === 'basic') {
+                btnBasic.className = 'py-1.5 px-2 rounded-lg font-heading text-xs font-semibold bg-amber-400 text-blue-950 shadow-sm transition text-center';
+                btnEarly.className = 'py-1.5 px-2 rounded-lg font-heading text-xs font-medium text-blue-200 hover:text-white transition text-center';
+            } else {
+                btnEarly.className = 'py-1.5 px-2 rounded-lg font-heading text-xs font-semibold bg-amber-400 text-blue-950 shadow-sm transition text-center';
+                btnBasic.className = 'py-1.5 px-2 rounded-lg font-heading text-xs font-medium text-blue-200 hover:text-white transition text-center';
+            }
+        }
+
+        function applyLogoToUI(logoSrc) {
+            const pairs = [
+                { img: 'sidebar-logo-img', def: 'sidebar-logo-default' },
+                { img: 'hero-logo-img', def: 'hero-logo-default' }
+            ];
+            pairs.forEach(p => {
+                const imgEl = document.getElementById(p.img);
+                const defEl = document.getElementById(p.def);
+                if (!imgEl || !defEl) return;
+                if (logoSrc) {
+                    imgEl.src = logoSrc;
+                    imgEl.classList.remove('hidden');
+                    defEl.classList.add('hidden');
+                } else {
+                    imgEl.src = '';
+                    imgEl.classList.add('hidden');
+                    defEl.classList.remove('hidden');
+                }
+            });
+            const printImg = document.getElementById('print-logo-img');
+            if (printImg) {
+                if (logoSrc) {
+                    printImg.src = logoSrc;
+                    printImg.classList.remove('hidden');
+                } else {
+                    printImg.src = '';
+                    printImg.classList.add('hidden');
+                }
+            }
+        }
+
+        // =====================================================================
+        // RENDER VIEW 1: OVERVIEW
+        // =====================================================================
+        function renderOverview() {
+            const levelData = getActiveLevelData();
+            const m = getOverallMetrics();
+
+            // Update 3 Standard Cards
+            levelData.standards.forEach((std, idx) => {
+                const n = idx + 1;
+                const st = m.stdStats[idx];
+                document.getElementById(`kpi-std${n}-name`).textContent = std.title.replace(/^มาตรฐานที่ \d+:\s*/, '');
+                document.getElementById(`kpi-std${n}-pct`).textContent = `${st.percent}%`;
+                document.getElementById(`kpi-std${n}-level`).textContent = st.level.label;
+                document.getElementById(`kpi-std${n}-bar`).style.width = `${st.percent}%`;
+                document.getElementById(`kpi-std${n}-sub`).textContent = `คะแนนเฉลี่ย ${st.avgCurrent.toFixed(2)} / ${st.avgTarget.toFixed(2)}`;
+            });
+
+            // Update 4th Overall Card
+            document.getElementById('kpi-overall-pct').textContent = `${m.overallReadiness}%`;
+            document.getElementById('kpi-overall-bar').style.width = `${m.overallReadiness}%`;
+            document.getElementById('kpi-evidence-summary').textContent = `หลักฐานคลาวด์ครบ ${m.completedEv} / ${m.totalEv} รายการ`;
+
+            // Countdown
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const target = new Date(appData.settings.targetDate);
+            target.setHours(0, 0, 0, 0);
+            const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+            document.getElementById('kpi-countdown-days').textContent = diffDays >= 0 ? diffDays : '0';
+            document.getElementById('kpi-target-date-label').textContent = `ประเมิน: ${formatThaiDate(appData.settings.targetDate)}`;
+
+            // Render Cloud Folder Structure List
+            renderCloudFolderList();
+
+            // Render 4 Dashboard Analytics Panels
+            renderStandardsChart();
+            renderTrendChart();
+            renderSummaryDoughnutChart();
+            renderEvidenceMediaList();
+        }
+
+        function renderCloudFolderList() {
+            const basicEv = appData.levels.basic.evidence;
+            const earlyEv = appData.levels.early.evidence;
+            const basicDone = basicEv.filter(e => e.status === 'completed').length;
+            const earlyDone = earlyEv.filter(e => e.status === 'completed').length;
+
+            const folders = [
+                {
+                    name: '01_ระดับปฐมวัย (มฐ.1 – มฐ.3)',
+                    iconColor: 'text-amber-500',
+                    done: earlyDone,
+                    total: earlyEv.length,
+                    url: DRIVE_LINKS.main,
+                    actionLabel: 'เปิดโฟลเดอร์'
+                },
+                {
+                    name: '02_มาตรฐานที่ 1 คุณภาพผู้เรียน (sar ประถม 68)',
+                    iconColor: 'text-blue-600',
+                    done: basicEv.filter(e => e.standard === '1' && e.status === 'completed').length,
+                    total: basicEv.filter(e => e.standard === '1').length,
+                    url: DRIVE_LINKS['1'],
+                    actionLabel: 'เปิด มฐ.1'
+                },
+                {
+                    name: '03_มาตรฐานที่ 2 กระบวนการบริหารและการจัดการ (sar ประถม 68)',
+                    iconColor: 'text-emerald-600',
+                    done: basicEv.filter(e => e.standard === '2' && e.status === 'completed').length,
+                    total: basicEv.filter(e => e.standard === '2').length,
+                    url: DRIVE_LINKS['2'],
+                    actionLabel: 'เปิด มฐ.2'
+                },
+                {
+                    name: '04_มาตรฐานที่ 3 กระบวนการจัดการเรียนการสอนฯ (sar ประถม 68)',
+                    iconColor: 'text-orange-500',
+                    done: basicEv.filter(e => e.standard === '3' && e.status === 'completed').length,
+                    total: basicEv.filter(e => e.standard === '3').length,
+                    url: DRIVE_LINKS['3'],
+                    actionLabel: 'เปิด มฐ.3'
+                },
+                {
+                    name: '05_รายงาน SAR ประจำปี 2568 และเอกสารภาพรวมทั้งหมด',
+                    iconColor: 'text-purple-600',
+                    done: basicDone,
+                    total: basicEv.length,
+                    url: DRIVE_LINKS.main,
+                    actionLabel: 'เปิดคลังหลัก'
+                }
+            ];
+
+            document.getElementById('cloud-folder-list').innerHTML = folders.map(f => {
+                const pct = f.total ? Math.round((f.done / f.total) * 100) : 0;
+                return `
+                    <div class="px-4 py-3 grid grid-cols-12 items-center hover:bg-blue-50/40 transition gap-2">
+                        <div class="col-span-7 sm:col-span-6 flex items-center gap-3 min-w-0">
+                            <i class="fa-solid fa-folder text-lg ${f.iconColor} shrink-0"></i>
+                            <span class="font-medium text-slate-700 truncate">${f.name}</span>
+                        </div>
+                        <div class="col-span-3 hidden sm:flex items-center gap-2">
+                            <div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full rounded-full" style="width: ${pct}%"></div>
+                            </div>
+                            <span class="text-xs font-heading text-slate-500 w-10 text-right">${f.done}/${f.total}</span>
+                        </div>
+                        <div class="col-span-5 sm:col-span-3 text-right no-print">
+                            <a href="${f.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white font-heading text-xs font-medium transition">
+                                <i class="fa-brands fa-google-drive"></i>
+                                <span>${f.actionLabel}</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setChartType(type) {
+            chartType = type;
+            renderStandardsChart();
+        }
+
+        function renderStandardsChart() {
+            const btnBar = document.getElementById('btn-chart-bar');
+            const btnRadar = document.getElementById('btn-chart-radar');
+            if (chartType === 'bar') {
+                btnBar.className = 'px-2.5 py-1 rounded-lg text-xs font-heading font-medium bg-white text-blue-700 shadow-sm transition';
+                btnRadar.className = 'px-2.5 py-1 rounded-lg text-xs font-heading font-medium text-slate-500 hover:text-slate-700 transition';
+            } else {
+                btnRadar.className = 'px-2.5 py-1 rounded-lg text-xs font-heading font-medium bg-white text-blue-700 shadow-sm transition';
+                btnBar.className = 'px-2.5 py-1 rounded-lg text-xs font-heading font-medium text-slate-500 hover:text-slate-700 transition';
+            }
+
+            const ctx = document.getElementById('standardsChart');
+            if (!ctx) return;
+
+            const levelData = getActiveLevelData();
+            const labels = levelData.standards.map(s => s.shortTitle);
+            const currentScores = levelData.standards.map(s => getStandardStats(s).avgCurrent);
+            const targetScores = levelData.standards.map(s => getStandardStats(s).avgTarget);
+
+            if (standardsChartInstance) {
+                standardsChartInstance.destroy();
+            }
+
+            const isRadar = chartType === 'radar';
+
+            standardsChartInstance = new Chart(ctx, {
+                type: chartType,
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'ผลประเมินปัจจุบัน',
+                            data: currentScores,
+                            backgroundColor: isRadar ? 'rgba(37, 99, 235, 0.22)' : ['#3b82f6', '#10b981', '#f59e0b'],
+                            borderColor: isRadar ? '#2563eb' : ['#2563eb', '#059669', '#d97706'],
+                            borderWidth: 2,
+                            borderRadius: isRadar ? 0 : 10,
+                            pointBackgroundColor: '#2563eb'
+                        },
+                        {
+                            label: 'ค่าเป้าหมาย',
+                            data: targetScores,
+                            backgroundColor: isRadar ? 'rgba(139, 92, 246, 0.12)' : 'rgba(148, 163, 184, 0.28)',
+                            borderColor: isRadar ? '#8b5cf6' : '#94a3b8',
+                            borderWidth: 2,
+                            borderDash: isRadar ? [5, 5] : [],
+                            borderRadius: isRadar ? 0 : 10,
+                            pointBackgroundColor: '#8b5cf6'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { family: 'Prompt', size: 12 }, usePointStyle: true, padding: 14 }
+                        }
+                    },
+                    scales: isRadar ? {
+                        r: {
+                            min: 0, max: 5,
+                            ticks: { stepSize: 1, backdropColor: 'transparent', font: { size: 11 } },
+                            pointLabels: { font: { family: 'Prompt', size: 12, weight: '500' }, color: '#334155' },
+                            grid: { color: '#e2e8f0' }
+                        }
+                    } : {
+                        y: { min: 0, max: 5, ticks: { stepSize: 1, font: { family: 'Sarabun' } }, grid: { color: '#f1f5f9' } },
+                        x: { ticks: { font: { family: 'Prompt', size: 12 } }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function renderTrendChart() {
+            const ctx = document.getElementById('trendChart');
+            if (!ctx) return;
+
+            const m = getOverallMetrics();
+            const s1Now = m.stdStats[0].avgCurrent;
+            const s2Now = m.stdStats[1].avgCurrent;
+            const s3Now = m.stdStats[2].avgCurrent;
+
+            if (trendChartInstance) {
+                trendChartInstance.destroy();
+            }
+
+            const clampScore = v => Number(Math.max(1, Math.min(5, v)).toFixed(2));
+
+            trendChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['ปีการศึกษา 2566', 'ปีการศึกษา 2567', 'ปีการศึกษา 2568 (ปัจจุบัน)'],
+                    datasets: [
+                        {
+                            label: 'มาตรฐานที่ 1',
+                            data: [clampScore(s1Now - 0.55), clampScore(s1Now - 0.25), s1Now],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.12)',
+                            tension: 0.35,
+                            borderWidth: 2.5,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#3b82f6'
+                        },
+                        {
+                            label: 'มาตรฐานที่ 2',
+                            data: [clampScore(s2Now - 0.45), clampScore(s2Now - 0.2), s2Now],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                            tension: 0.35,
+                            borderWidth: 2.5,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#10b981'
+                        },
+                        {
+                            label: 'มาตรฐานที่ 3',
+                            data: [clampScore(s3Now - 0.6), clampScore(s3Now - 0.3), s3Now],
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'rgba(245, 158, 11, 0.12)',
+                            tension: 0.35,
+                            borderWidth: 2.5,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#f59e0b'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { family: 'Prompt', size: 12 }, usePointStyle: true, padding: 14 }
+                        }
+                    },
+                    scales: {
+                        y: { min: 1, max: 5, ticks: { stepSize: 1, font: { family: 'Sarabun' } }, grid: { color: '#f1f5f9' } },
+                        x: { ticks: { font: { family: 'Prompt', size: 11 } }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function renderSummaryDoughnutChart() {
+            const ctx = document.getElementById('summaryDoughnutChart');
+            if (!ctx) return;
+
+            const m = getOverallMetrics();
+            const vals = m.stdStats.map(s => s.percent);
+
+            if (summaryDoughnutChartInstance) {
+                summaryDoughnutChartInstance.destroy();
+            }
+
+            summaryDoughnutChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['มาตรฐานที่ 1', 'มาตรฐานที่ 2', 'มาตรฐานที่ 3'],
+                    datasets: [{
+                        data: vals,
+                        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b'],
+                        borderWidth: 3,
+                        borderColor: '#ffffff',
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            document.getElementById('summary-doughnut-legend').innerHTML = [
+                { label: 'มฐ.1', pct: vals[0], cls: 'bg-blue-50 text-blue-700' },
+                { label: 'มฐ.2', pct: vals[1], cls: 'bg-emerald-50 text-emerald-700' },
+                { label: 'มฐ.3', pct: vals[2], cls: 'bg-amber-50 text-amber-700' }
+            ].map(item => `
+                <div class="rounded-xl px-2 py-2 text-center ${item.cls}">
+                    <span class="block font-heading text-sm font-bold">${item.pct}%</span>
+                    <span class="text-[11px] font-heading">${item.label}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderEvidenceMediaList() {
+            const ev = getActiveLevelData().evidence;
+            const items = [
+                { key: 'pdf', title: 'ไฟล์เอกสาร (PDF)', desc: 'รายงาน SAR, แผนงาน, ผลสอบ', icon: 'fa-file-pdf', bg: 'bg-rose-50 text-rose-600', count: ev.filter(e => e.media === 'pdf').length },
+                { key: 'image', title: 'รูปภาพกิจกรรม', desc: 'ภาพการสอน, สภาพแวดล้อม', icon: 'fa-images', bg: 'bg-sky-50 text-sky-600', count: ev.filter(e => e.media === 'image').length },
+                { key: 'video', title: 'คลิปวิดีโอ', desc: 'Active Learning, โครงงาน', icon: 'fa-video', bg: 'bg-purple-50 text-purple-600', count: ev.filter(e => e.media === 'video').length },
+                { key: 'doc', title: 'ข้อมูลออนไลน์ / อื่นๆ', desc: 'แผนการสอน, ลิงก์ Google Docs', icon: 'fa-globe', bg: 'bg-indigo-50 text-indigo-600', count: ev.filter(e => e.media === 'doc' || !MEDIA_MAP[e.media]).length }
+            ];
+
+            document.getElementById('evidence-media-list').innerHTML = items.map(it => `
+                <button onclick="jumpToEvidenceMedia('${it.key}')" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200/80 hover:border-blue-400 hover:bg-blue-50/30 transition text-left">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl ${it.bg} flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid ${it.icon}"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-heading font-semibold text-sm text-slate-800 truncate">${it.title}</p>
+                            <p class="text-[11px] text-slate-500 truncate">${it.desc}</p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="font-heading text-lg font-bold text-slate-800">${it.count}</span>
+                        <span class="block text-[10px] text-slate-400">รายการ</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function jumpToEvidenceMedia(type) {
+            mediaFilter = type;
+            switchTab('evidence');
+        }
+
+        // =====================================================================
+        // RENDER VIEW 2: STANDARDS & INDICATORS
+        // =====================================================================
+        function renderStandards() {
+            const levelData = getActiveLevelData();
+            const m = getOverallMetrics();
+            document.getElementById('standards-total-avg').textContent = m.overallStdAvg.toFixed(2);
+
+            const stdColors = ['bg-blue-600', 'bg-emerald-600', 'bg-amber-500'];
+
+            document.getElementById('standards-container').innerHTML = levelData.standards.map((std, sIdx) => {
+                const stats = getStandardStats(std);
+                const driveUrl = std.driveUrl || DRIVE_LINKS[String(std.id)] || DRIVE_LINKS.main;
+                const evCount = levelData.evidence.filter(e => String(e.standard) === String(std.id)).length;
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden print-break-inside">
+                        <div class="bg-slate-50/90 px-5 py-4 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl ${stdColors[sIdx] || 'bg-blue-600'} text-white font-heading font-bold text-sm flex items-center justify-center shadow-sm">${std.id}</span>
+                                <div>
+                                    <h4 class="font-heading font-semibold text-base text-slate-800">${std.title}</h4>
+                                    <p class="text-xs text-slate-500">ร้อยละความสำเร็จ: <strong class="text-slate-700">${stats.percent}%</strong> &bull; หลักฐานคลาวด์ ${evCount} รายการ</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a href="${driveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 font-heading text-xs font-medium transition no-print">
+                                    <i class="fa-brands fa-google-drive"></i>
+                                    <span>เปิดโฟลเดอร์ Drive มฐ.${std.id}</span>
+                                </a>
+                                <span class="text-xs font-heading font-semibold px-3 py-1 rounded-full ${stats.level.color}">${stats.level.label} (${stats.avgCurrent.toFixed(2)})</span>
+                            </div>
+                        </div>
+                        <div class="divide-y divide-slate-100">
+                            ${std.items.map((item, iIdx) => `
+                                <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50/50 transition">
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-slate-800">${item.name}</p>
+                                        <p class="text-xs text-slate-400 mt-1">
+                                            ผลประเมินปัจจุบัน: <span class="font-semibold text-blue-600">${QUALITY_LEVELS[item.current].label} (${item.current}/5)</span>
+                                            &bull; เป้าหมาย: <span class="font-semibold text-emerald-600">${QUALITY_LEVELS[item.target].label} (${item.target}/5)</span>
+                                        </p>
+                                    </div>
+                                    ${isAssessorMode ? `
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <span class="px-3 py-1.5 rounded-xl text-xs font-heading font-semibold ${QUALITY_LEVELS[item.current].color}">
+                                                ระดับ ${item.current} (${QUALITY_LEVELS[item.current].label})
+                                            </span>
+                                        </div>
+                                    ` : `
+                                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 shrink-0">
+                                            <div>
+                                                <span class="block text-[11px] font-heading text-slate-500 mb-1">ปัจจุบัน (1-5)</span>
+                                                <div class="inline-flex bg-slate-100 p-1 rounded-xl gap-1">
+                                                    ${[1,2,3,4,5].map(val => `
+                                                        <button onclick="updateStandardScore(${sIdx}, ${iIdx}, 'current', ${val})"
+                                                            class="w-8 h-8 rounded-lg text-xs font-heading font-semibold transition ${item.current === val ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">
+                                                            ${val}
+                                                        </button>
+                                                    `).join('')}
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <span class="block text-[11px] font-heading text-slate-500 mb-1">เป้าหมาย (1-5)</span>
+                                                <div class="inline-flex bg-slate-100 p-1 rounded-xl gap-1">
+                                                    ${[1,2,3,4,5].map(val => `
+                                                        <button onclick="updateStandardScore(${sIdx}, ${iIdx}, 'target', ${val})"
+                                                            class="w-8 h-8 rounded-lg text-xs font-heading font-semibold transition ${item.target === val ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">
+                                                            ${val}
+                                                        </button>
+                                                    `).join('')}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateStandardScore(stdIdx, itemIdx, field, value) {
+            if (isAssessorMode) return;
+            getActiveLevelData().standards[stdIdx].items[itemIdx][field] = value;
+            saveData('อัปเดตคะแนนประเมินตนเองแล้ว');
+            renderStandards();
+            renderOverview();
+        }
+
+        // =====================================================================
+        // RENDER VIEW 3: CLOUD EVIDENCE REPOSITORY
+        // =====================================================================
+        function setMediaFilter(type) {
+            mediaFilter = type;
+            renderEvidenceTable();
+        }
+
+        function renderEvidenceTable() {
+            const levelData = getActiveLevelData();
+            const allItems = levelData.evidence;
+
+            // Update counts on media quick pills
+            const counts = {
+                all: allItems.length,
+                pdf: allItems.filter(e => e.media === 'pdf').length,
+                image: allItems.filter(e => e.media === 'image').length,
+                video: allItems.filter(e => e.media === 'video').length,
+                doc: allItems.filter(e => e.media === 'doc' || !MEDIA_MAP[e.media]).length
+            };
+            Object.keys(counts).forEach(key => {
+                const countEl = document.getElementById(`count-media-${key}`);
+                if (countEl) countEl.textContent = `${counts[key]} รายการ`;
+                const pillEl = document.getElementById(`pill-media-${key}`);
+                if (pillEl) {
+                    if (mediaFilter === key) {
+                        pillEl.classList.add('border-blue-500', 'ring-2', 'ring-blue-500/20', 'bg-blue-50/40');
+                        pillEl.classList.remove('border-slate-200', 'bg-white');
+                    } else {
+                        pillEl.classList.remove('border-blue-500', 'ring-2', 'ring-blue-500/20', 'bg-blue-50/40');
+                        pillEl.classList.add('border-slate-200', 'bg-white');
+                    }
+                }
+            });
+
+            const search = (document.getElementById('evidence-search')?.value || '').trim().toLowerCase();
+            const filterStd = document.getElementById('filter-standard')?.value || 'all';
+            const filterStatus = document.getElementById('filter-status')?.value || 'all';
+
+            const filtered = allItems.filter(item => {
+                if (mediaFilter !== 'all') {
+                    const itemMedia = MEDIA_MAP[item.media] ? item.media : 'doc';
+                    if (itemMedia !== mediaFilter) return false;
+                }
+                if (filterStd !== 'all' && String(item.standard) !== filterStd) return false;
+                if (filterStatus !== 'all' && item.status !== filterStatus) return false;
+                if (search) {
+                    const hay = `${item.title} ${item.indicator || ''} ${item.owner || ''} ${item.note || ''}`.toLowerCase();
+                    if (!hay.includes(search)) return false;
+                }
+                return true;
+            });
+
+            const tbody = document.getElementById('evidence-table-body');
+            const emptyState = document.getElementById('evidence-empty-state');
+
+            if (!filtered.length) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            tbody.innerHTML = filtered.map(item => {
+                const media = MEDIA_MAP[item.media] || MEDIA_MAP.doc;
+                const status = STATUS_MAP[item.status] || STATUS_MAP.not_started;
+                const driveUrl = item.driveUrl || DRIVE_LINKS[String(item.standard)] || DRIVE_LINKS.main;
+                return `
+                    <tr class="hover:bg-slate-50/70 transition">
+                        <td class="py-3.5 px-4">
+                            <p class="font-medium text-slate-800">${escapeHtml(item.title)}</p>
+                            ${item.note ? `<p class="text-xs text-slate-400 mt-0.5">${escapeHtml(item.note)}</p>` : ''}
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-heading font-medium ${media.badge}">
+                                <i class="fa-solid ${media.icon}"></i>
+                                <span>${media.label}</span>
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <span class="inline-block font-heading text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">มฐ.${escapeHtml(item.standard)}</span>
+                            ${item.indicator ? `<span class="block text-xs text-slate-500 mt-0.5">ตัวชี้วัด ${escapeHtml(item.indicator)}</span>` : ''}
+                        </td>
+                        <td class="py-3.5 px-4 text-slate-600 text-xs sm:text-sm">${escapeHtml(item.owner)}</td>
+                        <td class="py-3.5 px-4">
+                            <button onclick="toggleEvidenceStatus(${item.id})" ${isAssessorMode ? 'disabled' : ''} title="${isAssessorMode ? 'โหมดอ่านอย่างเดียว' : 'คลิกเพื่อเปลี่ยนสถานะ'}"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-heading font-medium transition ${status.badge} ${isAssessorMode ? 'cursor-default' : 'hover:opacity-80 cursor-pointer'}">
+                                <span>${status.label}</span>
+                                ${isAssessorMode ? '' : '<i class="fa-solid fa-rotate text-[10px] opacity-60"></i>'}
+                            </button>
+                        </td>
+                        <td class="py-3.5 px-4 text-center no-print">
+                            <a href="${escapeHtml(driveUrl)}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white font-heading text-xs font-medium transition">
+                                <i class="fa-brands fa-google-drive"></i>
+                                <span>เปิดดู</span>
+                            </a>
+                        </td>
+                        <td class="py-3.5 px-4 text-right no-print assessor-hide">
+                            <div class="inline-flex items-center gap-1">
+                                <button onclick="openEvidenceModal(${item.id})" class="p-2 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition" title="แก้ไข">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="deleteEvidence(${item.id})" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="ลบ">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openEvidenceModal(id = null) {
+            if (isAssessorMode) return;
+            const form = document.getElementById('form-evidence');
+            form.reset();
+            const titleEl = document.getElementById('modal-evidence-title');
+            if (id !== null) {
+                const item = getActiveLevelData().evidence.find(e => e.id === id);
+                if (!item) return;
+                titleEl.textContent = 'แก้ไขรายการหลักฐานคลาวด์';
+                document.getElementById('ev-id').value = item.id;
+                document.getElementById('ev-title').value = item.title;
+                document.getElementById('ev-standard').value = String(item.standard);
+                document.getElementById('ev-indicator').value = item.indicator || '';
+                document.getElementById('ev-media').value = item.media || 'pdf';
+                document.getElementById('ev-owner').value = item.owner;
+                document.getElementById('ev-status').value = item.status;
+                document.getElementById('ev-drive-url').value = item.driveUrl || DRIVE_LINKS.main;
+                document.getElementById('ev-note').value = item.note || '';
+            } else {
+                titleEl.textContent = 'เพิ่มหลักฐานในระบบคลาวด์';
+                document.getElementById('ev-id').value = '';
+                document.getElementById('ev-standard').value = '1';
+                document.getElementById('ev-media').value = 'pdf';
+                document.getElementById('ev-status').value = 'completed';
+                document.getElementById('ev-drive-url').value = currentLevel === 'basic' ? DRIVE_LINKS['1'] : DRIVE_LINKS.main;
+            }
+            openModal('modal-evidence');
+        }
+
+        function onEvidenceStandardChange() {
+            const id = document.getElementById('ev-id').value;
+            if (id) return;
+            const std = document.getElementById('ev-standard').value;
+            const urlInput = document.getElementById('ev-drive-url');
+            const currentVal = urlInput.value.trim();
+            if (!currentVal || Object.values(DRIVE_LINKS).includes(currentVal)) {
+                urlInput.value = currentLevel === 'basic' ? (DRIVE_LINKS[std] || DRIVE_LINKS.main) : DRIVE_LINKS.main;
+            }
+        }
+
+        function saveEvidence(e) {
+            e.preventDefault();
+            if (isAssessorMode) return;
+            const levelData = getActiveLevelData();
+            const idVal = document.getElementById('ev-id').value;
+            const payload = {
+                title: document.getElementById('ev-title').value.trim(),
+                standard: document.getElementById('ev-standard').value,
+                indicator: document.getElementById('ev-indicator').value.trim(),
+                media: document.getElementById('ev-media').value,
+                owner: document.getElementById('ev-owner').value.trim(),
+                status: document.getElementById('ev-status').value,
+                driveUrl: document.getElementById('ev-drive-url').value.trim(),
+                note: document.getElementById('ev-note').value.trim()
+            };
+
+            if (idVal) {
+                const idx = levelData.evidence.findIndex(item => item.id === Number(idVal));
+                if (idx !== -1) {
+                    levelData.evidence[idx] = { ...levelData.evidence[idx], ...payload };
+                    saveData('อัปเดตรายการหลักฐานแล้ว');
+                }
+            } else {
+                const nextId = levelData.evidence.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+                levelData.evidence.unshift({ id: nextId, ...payload });
+                saveData('เพิ่มหลักฐานใหม่เรียบร้อยแล้ว');
+            }
+            closeModal('modal-evidence');
+            renderAll();
+        }
+
+        function toggleEvidenceStatus(id) {
+            if (isAssessorMode) return;
+            const item = getActiveLevelData().evidence.find(e => e.id === id);
+            if (!item) return;
+            const currentMeta = STATUS_MAP[item.status] || STATUS_MAP.not_started;
+            item.status = currentMeta.next;
+            saveData(`เปลี่ยนสถานะเป็น "${STATUS_MAP[item.status].label}" แล้ว`);
+            renderAll();
+        }
+
+        function deleteEvidence(id) {
+            if (isAssessorMode) return;
+            openConfirmModal('ลบรายการหลักฐาน', 'คุณต้องการลบรายการหลักฐานนี้ออกจากระบบใช่หรือไม่?', () => {
+                const levelData = getActiveLevelData();
+                levelData.evidence = levelData.evidence.filter(e => e.id !== id);
+                saveData('ลบรายการหลักฐานแล้ว');
+                renderAll();
+            });
+        }
+
+        // =====================================================================
+        // RENDER VIEW 4: SAR & ONESQA ACTION PLAN
+        // =====================================================================
+        function renderActionPlan() {
+            const steps = appData.actionPlan;
+            const total = steps.length;
+            const done = steps.filter(s => s.completed).length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('actionplan-percent-text').textContent = `${pct}% (${done}/${total} ขั้นตอน)`;
+            document.getElementById('actionplan-progress-bar').style.width = `${pct}%`;
+
+            const listEl = document.getElementById('actionplan-list');
+            if (!total) {
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-slate-200/80 text-slate-400">
+                        <i class="fa-solid fa-clipboard-list text-4xl mb-3 text-slate-300"></i>
+                        <p class="font-heading text-sm">ยังไม่มีขั้นตอนในแผนปฏิบัติการ</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = steps.map((step, idx) => `
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border ${step.completed ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200/80'} shadow-sm flex items-start justify-between gap-4 transition print-break-inside">
+                    <div class="flex items-start gap-3.5 min-w-0 flex-1">
+                        <button onclick="toggleActionStep(${step.id})" ${isAssessorMode ? 'disabled' : ''}
+                            class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${step.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 text-transparent hover:border-blue-500'} ${isAssessorMode ? 'cursor-default' : 'cursor-pointer'}"
+                            title="${isAssessorMode ? 'โหมดอ่านอย่างเดียว' : 'คลิกเพื่อทำเครื่องหมายเสร็จสิ้น'}">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </button>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-heading font-bold px-2 py-0.5 rounded-md ${step.completed ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">ขั้นตอนที่ ${idx + 1}</span>
+                                <h4 class="font-heading font-semibold text-sm sm:text-base ${step.completed ? 'text-slate-500 line-through' : 'text-slate-800'}">${escapeHtml(step.title)}</h4>
+                            </div>
+                            ${step.desc ? `<p class="text-xs sm:text-sm text-slate-500 mt-1.5">${escapeHtml(step.desc)}</p>` : ''}
+                            <div class="flex flex-wrap items-center gap-3 mt-2.5 text-xs text-slate-500">
+                                <span class="inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                    <i class="fa-regular fa-calendar text-blue-500"></i>
+                                    <span>${escapeHtml(step.period)}</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                    <i class="fa-regular fa-user text-emerald-600"></i>
+                                    <span>${escapeHtml(step.owner)}</span>
+                                </span>
                             </div>
                         </div>
                     </div>
-                    <input type="url" id="input-logo-url" oninput="handleLogoUrlInput()" placeholder="หรือวางลิงก์รูปโลโก้ (https://...)" class="mt-3 w-full px-3 py-2 rounded-xl border bg-white text-xs">
+                    <button onclick="deleteActionStep(${step.id})" class="assessor-hide no-print p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="ลบขั้นตอน">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
                 </div>
-                <div><label class="block text-sm font-heading font-medium mb-1">ชื่อสถานศึกษา</label><input type="text" id="input-school-name" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                <div><label class="block text-sm font-heading font-medium mb-1">ปีการศึกษา / สังกัด</label><input type="text" id="input-academic-year" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                <div><label class="block text-sm font-heading font-medium mb-1">กำหนดวันประเมิน สมศ.</label><input type="date" id="input-target-date" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('modal-settings')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600">ยกเลิก</button><button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading bg-blue-600 text-white">บันทึกข้อมูล</button></div>
-            </form>
-        </div>
-    </div>
+            `).join('');
+        }
 
-    <div id="modal-evidence" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between mb-4"><h3 id="modal-evidence-title" class="font-heading font-semibold text-lg">เพิ่มหลักฐาน</h3><button onclick="closeModal('modal-evidence')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button></div>
-            <form id="form-evidence" onsubmit="saveEvidence(event)" class="space-y-4">
-                <input type="hidden" id="ev-id">
-                <div><label class="block text-sm font-heading font-medium mb-1">ชื่อหลักฐาน *</label><input type="text" id="ev-title" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div><label class="block text-sm font-heading font-medium mb-1">มาตรฐาน</label><select id="ev-standard" onchange="onEvidenceStandardChange()" class="w-full px-3 py-2.5 rounded-xl border text-sm bg-white"><option value="1">มาตรฐานที่ 1</option><option value="2">มาตรฐานที่ 2</option><option value="3">มาตรฐานที่ 3</option></select></div>
-                    <div><label class="block text-sm font-heading font-medium mb-1">ตัวชี้วัด</label><input type="text" id="ev-indicator" placeholder="เช่น 1.1" class="w-full px-3 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-sm font-heading font-medium mb-1">ประเภทสื่อ</label><select id="ev-media" class="w-full px-3 py-2.5 rounded-xl border text-sm bg-white"><option value="pdf">ไฟล์ PDF</option><option value="image">รูปภาพกิจกรรม</option><option value="video">คลิปวิดีโอ</option><option value="doc">เอกสาร / อื่นๆ</option></select></div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div><label class="block text-sm font-heading font-medium mb-1">ผู้รับผิดชอบ *</label><input type="text" id="ev-owner" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-sm font-heading font-medium mb-1">สถานะ</label><select id="ev-status" class="w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white"><option value="not_started">รออัปโหลด</option><option value="in_progress">กำลังจัดทำ</option><option value="completed">อัปโหลดครบแล้ว</option></select></div>
-                </div>
-                <div><label class="block text-sm font-heading font-medium mb-1">ลิงก์ Google Drive / คลาวด์</label><input type="url" id="ev-drive-url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-dashed border-slate-300">
-                    <label class="block text-sm font-heading font-medium mb-1.5">แนบไฟล์เอกสารจากเครื่อง</label>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label for="ev-file" class="cursor-pointer px-3 py-1.5 rounded-lg bg-blue-600 text-white font-heading text-xs">เลือกไฟล์</label>
-                        <input type="file" id="ev-file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.mp4,.txt" onchange="handleEvidenceFileUpload(event)" class="hidden">
-                        <span id="ev-file-name" class="text-xs text-slate-500 truncate max-w-[220px]">ยังไม่ได้เลือกไฟล์</span>
-                        <button type="button" id="ev-file-clear" onclick="clearEvidenceFile()" class="hidden px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-heading">ลบไฟล์แนบ</button>
-                    </div>
-                </div>
-                <div><label class="block text-sm font-heading font-medium mb-1">หมายเหตุ</label><input type="text" id="ev-note" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('modal-evidence')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600">ยกเลิก</button><button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading bg-emerald-600 text-white">บันทึกหลักฐาน</button></div>
-            </form>
-        </div>
-    </div>
+        function toggleActionStep(id) {
+            if (isAssessorMode) return;
+            const step = appData.actionPlan.find(s => s.id === id);
+            if (!step) return;
+            step.completed = !step.completed;
+            saveData(step.completed ? 'ทำเครื่องหมายขั้นตอนเสร็จสิ้นแล้ว' : 'เปลี่ยนสถานะเป็นกำลังดำเนินการ');
+            renderAll();
+        }
 
-    <div id="modal-action" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-            <div class="flex items-center justify-between mb-4"><h3 class="font-heading font-semibold text-lg">เพิ่มขั้นตอนในแผนปฏิบัติการ</h3><button onclick="closeModal('modal-action')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button></div>
-            <form id="form-action" onsubmit="saveActionStep(event)" class="space-y-4">
-                <div><label class="block text-sm font-heading font-medium mb-1">ชื่อขั้นตอน *</label><input type="text" id="act-title" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                <div><label class="block text-sm font-heading font-medium mb-1">ช่วงเวลา</label><input type="text" id="act-period" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                <div><label class="block text-sm font-heading font-medium mb-1">ผู้รับผิดชอบ</label><input type="text" id="act-owner" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                <div><label class="block text-sm font-heading font-medium mb-1">รายละเอียด</label><textarea id="act-desc" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></textarea></div>
-                <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('modal-action')" class="px-4 py-2 rounded-xl text-sm font-heading text-slate-600">ยกเลิก</button><button type="submit" class="px-5 py-2 rounded-xl text-sm font-heading bg-blue-600 text-white">เพิ่มขั้นตอน</button></div>
-            </form>
-        </div>
-    </div>
+        function openActionModal() {
+            if (isAssessorMode) return;
+            document.getElementById('form-action').reset();
+            openModal('modal-action');
+        }
 
-    <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
-            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-triangle-exclamation text-xl"></i></div>
-            <h3 id="confirm-title" class="font-heading font-semibold text-lg mb-2">ยืนยันการดำเนินการ</h3>
-            <p id="confirm-message" class="text-sm text-slate-500 mb-6"></p>
-            <div class="flex justify-center gap-3"><button onclick="closeModal('modal-confirm')" class="px-4 py-2 rounded-xl text-sm font-heading bg-slate-100">ยกเลิก</button><button id="confirm-ok-btn" class="px-5 py-2 rounded-xl text-sm font-heading bg-rose-600 text-white">ยืนยัน</button></div>
-        </div>
-    </div>
+        function saveActionStep(e) {
+            e.preventDefault();
+            if (isAssessorMode) return;
+            const nextId = appData.actionPlan.reduce((max, s) => Math.max(max, Number(s.id) || 0), 0) + 1;
+            appData.actionPlan.push({
+                id: nextId,
+                title: document.getElementById('act-title').value.trim(),
+                period: document.getElementById('act-period').value.trim(),
+                owner: document.getElementById('act-owner').value.trim(),
+                desc: document.getElementById('act-desc').value.trim(),
+                completed: false
+            });
+            saveData('เพิ่มขั้นตอนในแผนปฏิบัติการแล้ว');
+            closeModal('modal-action');
+            renderAll();
+        }
 
-    <div id="modal-backend" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-5">
-            <div class="flex items-center justify-between gap-3">
-                <h3 class="font-heading font-semibold text-lg">เชื่อมต่อหลังบ้าน Google Sheets (Admin เท่านั้น)</h3>
-                <button onclick="closeModal('modal-backend')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <form id="form-backend" onsubmit="saveBackendConfig(event)" class="space-y-4">
-                <div><label class="block text-sm font-heading font-medium mb-1">Google Apps Script Web App URL</label><input type="url" id="backend-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
-                    <div><label class="block text-sm font-heading font-medium mb-1">API Key (ไม่บังคับ)</label><input type="password" id="backend-key" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <label class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border cursor-pointer text-sm"><input type="checkbox" id="backend-autosync" checked class="w-4 h-4 accent-emerald-600"><span class="font-heading text-xs">ซิงค์อัตโนมัติ</span></label>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <div class="flex flex-wrap gap-2">
-                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-heading text-xs">บันทึกการตั้งค่า</button>
-                        <button type="button" onclick="syncFromCloud(false)" class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 font-heading text-xs">ดึงข้อมูลจากชีต</button>
-                        <button type="button" onclick="pushToCloud(false)" class="admin-only px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 font-heading text-xs">ส่งข้อมูลขึ้นชีตทันที</button>
-                    </div>
-                    <button type="button" onclick="disconnectBackend()" class="admin-only px-3 py-2 rounded-xl text-xs font-heading text-rose-600">ยกเลิกการเชื่อมต่อ</button>
-                </div>
-            </form>
-        </div>
-    </div>
+        function deleteActionStep(id) {
+            if (isAssessorMode) return;
+            openConfirmModal('ลบขั้นตอนแผนงาน', 'คุณต้องการลบขั้นตอนนี้ใช่หรือไม่?', () => {
+                appData.actionPlan = appData.actionPlan.filter(s => s.id !== id);
+                saveData('ลบขั้นตอนออกจากแผนปฏิบัติการแล้ว');
+                renderAll();
+            });
+        }
 
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 no-print"></div>
+        // =====================================================================
+        // SETTINGS, LOGO EDITOR, EXPORT CSV & RESET
+        // =====================================================================
+        function updateSettingsLogoPreview(src) {
+            const imgEl = document.getElementById('preview-logo-img');
+            const defEl = document.getElementById('preview-logo-default');
+            if (src) {
+                imgEl.src = src;
+                imgEl.classList.remove('hidden');
+                defEl.classList.add('hidden');
+            } else {
+                imgEl.src = '';
+                imgEl.classList.add('hidden');
+                defEl.classList.remove('hidden');
+            }
+        }
 
-    <!-- เชื่อมต่อไฟล์ app.js -->
-    <script src="app.js"></script>
+        function handleLogoFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    // Resize to max 220x220 to keep localStorage lightweight
+                    const maxDim = 220;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        const scale = Math.min(maxDim / w, maxDim / h);
+                        w = Math.round(w * scale);
+                        h = Math.round(h * scale);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    pendingLogoData = canvas.toDataURL('image/png', 0.9);
+                    document.getElementById('input-logo-url').value = '';
+                    updateSettingsLogoPreview(pendingLogoData);
+                    showToast('อัปโหลดรูปโลโก้เรียบร้อย กด "บันทึกข้อมูล" เพื่อใช้งาน');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleLogoUrlInput() {
+            const url = document.getElementById('input-logo-url').value.trim();
+            pendingLogoData = url;
+            updateSettingsLogoPreview(url);
+        }
+
+        function clearLogoPreview() {
+            pendingLogoData = '';
+            document.getElementById('input-logo-file').value = '';
+            document.getElementById('input-logo-url').value = '';
+            updateSettingsLogoPreview('');
+        }
+
+        function openSettingsModal() {
+            if (isAssessorMode) return;
+            document.getElementById('input-school-name').value = appData.settings.schoolName;
+            document.getElementById('input-academic-year').value = appData.settings.academicYear;
+            document.getElementById('input-target-date').value = appData.settings.targetDate;
+            document.getElementById('input-logo-file').value = '';
+            pendingLogoData = appData.settings.logoUrl || '';
+            document.getElementById('input-logo-url').value = pendingLogoData.startsWith('http') ? pendingLogoData : '';
+            updateSettingsLogoPreview(pendingLogoData);
+            openModal('modal-settings');
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            appData.settings.schoolName = document.getElementById('input-school-name').value.trim();
+            appData.settings.academicYear = document.getElementById('input-academic-year').value.trim();
+            appData.settings.targetDate = document.getElementById('input-target-date').value;
+            appData.settings.logoUrl = pendingLogoData;
+            saveData('บันทึกโลโก้และข้อมูลสถานศึกษาแล้ว');
+            closeModal('modal-settings');
+            renderAll();
+        }
+
+        function openResetModal() {
+            openConfirmModal('รีเซ็ตข้อมูลทั้งหมด', 'ข้อมูลที่แก้ไขไว้ทั้งหมดจะถูกล้างและกลับเป็นค่าเริ่มต้น คุณยืนยันหรือไม่?', () => {
+                localStorage.removeItem(STORAGE_KEY);
+                appData = getDefaultData();
+                saveData('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นแล้ว');
+                renderAll();
+            });
+        }
+
+        function exportEvidenceCSV() {
+            const levelData = getActiveLevelData();
+            const headers = ['ระดับการศึกษา', 'มาตรฐาน', 'ตัวชี้วัด', 'ประเภทสื่อ', 'ชื่อหลักฐาน', 'ผู้รับผิดชอบ', 'สถานะ', 'ลิงก์คลาวด์', 'หมายเหตุ'];
+            const rows = levelData.evidence.map(item => [
+                levelData.name,
+                `มาตรฐานที่ ${item.standard}`,
+                item.indicator || '-',
+                (MEDIA_MAP[item.media] || MEDIA_MAP.doc).label,
+                item.title,
+                item.owner,
+                (STATUS_MAP[item.status] || STATUS_MAP.not_started).label,
+                item.driveUrl || DRIVE_LINKS.main,
+                item.note || ''
+            ]);
+
+            const csvContent = '\uFEFF' + [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ONESQA_SAR_${currentLevel}_2568.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว');
+        }
+
+        // =====================================================================
+        // MODAL & UTILITY HELPERS
+        // =====================================================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        let confirmCallback = null;
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            openModal('modal-confirm');
+        }
+
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') confirmCallback();
+            closeModal('modal-confirm');
+        });
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-heading flex items-center gap-2.5 animate-[fadeIn_0.2s_ease-out]';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        function formatThaiDate(dateStr) {
+            if (!dateStr) return '-';
+            const d = new Date(dateStr);
+            if (isNaN(d)) return dateStr;
+            return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Initialize App on Load
+        window.onload = function () {
+            switchTab('overview');
+        };
+    </script>
 </body>
 </html>
